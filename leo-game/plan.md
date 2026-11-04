@@ -1,4 +1,4 @@
-# [Wavefall]
+# [Outpost//Zero]
 
 ## 1. Project overview
 
@@ -9,90 +9,85 @@
 
 ### Goals
 
-- [What should a player understand or enjoy?]
-- [What is the main challenge?]
-- [What makes this game different from the other projects?]
+- Players should enjoy the flow and the overall gameplay.
+- The main challange is to stay standing as long as you can.
 
 ### Scope
 
 #### Must have
 
-- [ ]
-- [ ]
-- [ ]
-
+- different towers and enemies.
+- a leaderboard and pre-game upgrades
 #### Nice to have
 
-- [ ]
-- [ ]
-- [ ]
+- tower skins
+- tower upgrades
+- bosses/milestones
 
-#### Out of scope
-
-- [Feature you will not implement]
-- [Feature you will not implement]
 
 ## 2. Player experience
 
 Describe the primary player flow from opening the game to viewing a score.
 
-1. [Start screen or onboarding]
-2. [Placing or selecting towers]
-3. [Starting and surviving waves]
-4. [Losing or ending the game]
-5. [Submitting a name and score]
-6. [Viewing the leaderboard]
+1. Log in/sign up to the home page and starting the game.
+2. Use your starting materials to build towers.
+3. Starting and surviving waves
+4. Losing/ending the game.
+5. Going back to the home page.
+6. Viewing the leaderboard.
 
 ### Controls
 
 | Action | Desktop control | Small-screen control |
 | --- | --- | --- |
-| Place a tower | [ ] | [ ] |
-| Select a tower | [ ] | [ ] |
-| Upgrade or sell | [ ] | [ ] |
-| Start/pause a wave | [ ] | [ ] |
+| Place a tower | [left click] | [tap plot] |
+| Select a tower | [left click] | [tap tower] |
+| Upgrade or sell | [left click + sell/upgrade] | [tap tower + sell/upgrade] |
+| Start/pause a wave | [P/S key] | [tapping the icon] |
 
 ## 3. Game rules
 
 ### Map and objective
 
-- **Player protects:** [Base, lives, village, etc.]
-- **Map layout:** [Describe the path and buildable areas.]
-- **Loss condition:** [What ends the game?]
-- **Pause/restart behavior:** [Describe it.]
+- **Player protects:** A Base
+- **Map layout:** The path shapes a S shape, a X shape, and a B shape.
+Tower slots will also vary.
+- **Loss condition:** If enough enemies break into your base you lose.
+- **Pause/restart behavior:** You can pause the game if you need to take a break or AFK.  You can restart the game if you already know that you're going to lose, but restarting will make you lose all your progress and rewards.
 
 ### Resources and economy
 
-- **Starting resources:** [ ]
-- **How resources are earned:** [ ]
-- **Tower costs:** [ ]
-- **Upgrade costs:** [ ]
-- **Sell/refund rules:** [ ]
+- **Starting resources:** 3 scrap metal, 1 energy core, and 1 engine. (these may vary)
+- **How resources are earned:** Defeating enemies
+- **Tower costs:** All tower costs vary
+- **Upgrade costs:** All upgrade costs vary
+- **Sell/refund rules:** May vary
 
 ### Towers
 
 | Tower | Cost | Attack type | Range | Damage | Fire rate | Special behavior |
 | --- | ---: | --- | ---: | ---: | ---: | --- |
-| [Name] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| [Name] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Gunner] | [3 scrap metal, 1 energy core, 1 engine] | [Pea shooter] | [25 pixels] | [3 dps] | [2 tps] | [selling will make it explode damaging nearby enemies] |
+| [Lance] | [5 scrap metal, 2 energy cores, 3 engine] | [Beam ] | [40 pixels] | [5 dps] | [5 tps] | [the laser percies enemies] |
+| [Devestator] | [7 scrap metal, 3 energy core, 5 engine] | [Aoe ] | [15 pixels] | [7 dps] | [6 tps] | [N/A ] |
 
 ### Enemies
 
 | Enemy | First wave | Health | Speed | Reward | Special behavior |
 | --- | ---: | ---: | ---: | ---: | --- |
-| [Name] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| [Name] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Normie] | [1] | [May vary] | [2 pps] | [May vary] | [N/A ] |
+| [Heavy] | [3] | [May vary] | [1 pps] | [May vary] | [Can protect weaker enemies.] |
 
 ### Infinite-wave difficulty
 
 Explain how waves are generated and how difficulty scales indefinitely.
 
-- **Enemies per wave:** [Formula or rules]
-- **Health scaling:** [Formula or rules]
-- **Speed scaling:** [Formula or rules]
-- **New enemy types:** [When and how they appear]
-- **Boss or milestone behavior:** [Optional]
-- **Difficulty safeguards:** [How you prevent impossible or unfair waves]
+- **Enemies per wave:** Start at 3, add 2 each time unless it's a boss fight (Max: 500)
+- **Health scaling:** Every 5 waves, gain 2 hp
+- **Speed scaling:** Same as hp
+- **New enemy types:** 2 new enemies every 20 waves
+- **Boss or milestone behavior:** every 10 waves
+- **Difficulty safeguards:** Difficutlty buttons
 
 Example:
 
@@ -108,23 +103,20 @@ enemyCount = baseCount + floor(waveNumber * 0.8)
 Write the exact formula and explain each part.
 
 ```text
-finalScore = [your formula]
+finalScore = [Remaining resources + Remaining lives/base health+Wave reached + Enemies defeated]
 ```
 
-- Enemies defeated: [Points]
-- Wave reached: [Points]
-- Remaining lives/base health: [Points]
-- Remaining resources: [Points]
-- Bonuses or penalties: [Points]
+- Enemies defeated: May vary
+- Wave reached: May vary
+- Remaining lives/base health: May vary
+- Remaining resources: May vary
 
 ### Score submission
 
-- **Player name rules:** [Length and allowed characters]
-- **When a score is submitted:** [Game over, manual action, etc.]
-- **What is stored:** [Name, score, wave, timestamp, or other fields]
-- **Duplicate submission behavior:** [ ]
-- **Leaderboard size and ordering:** [ ]
-
+- **Player name rules:** 45 characters MAX
+- **When a score is submitted:** Game over
+- **What is stored:** Name, score, wave, and other fields
+- **Leaderboard size and ordering:** It's ordered by score
 ## 5. Technical design
 
 ### Frontend
