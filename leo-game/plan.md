@@ -68,7 +68,7 @@ Tower slots will also vary.
 | Tower | Cost | Attack type | Range | Damage | Fire rate | Special behavior |
 | --- | ---: | --- | ---: | ---: | ---: | --- |
 | [Gunner] | [3 scrap metal, 1 energy core, 1 engine] | [Pea shooter] | [25 pixels] | [3 dps] | [2 tps] | [selling will make it explode damaging nearby enemies] |
-| [Lance] | [5 scrap metal, 2 energy cores, 3 engine] | [Beam ] | [40 pixels] | [5 dps] | [5 tps] | [the laser percies enemies] |
+| [Lance] | [5 scrap metal, 2 energy cores, 3 engine] | [Piercing beam] | [2 tiles (about 216 pixels)] | [2 DPS (0.5 damage per shot)] | [4 shots per second] | [The laser pierces enemies; beam stays visible briefly] |
 | [Devestator] | [7 scrap metal, 3 energy core, 5 engine] | [Aoe ] | [15 pixels] | [7 dps] | [6 tps] | [N/A ] |
 
 ### Enemies
