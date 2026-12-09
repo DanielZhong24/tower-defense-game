@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a22">
+    <title>Outpost Zero — Tower Defense</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: system-ui, sans-serif;
+        background: #101a22;
+        color: #e8f0f2;
+        font-synthesis: none;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        padding: clamp(1rem, 3vw, 2.5rem);
+      }
+
+      main { width: min(100%, 1600px); margin: 0 auto; }
+      h1 { margin: 0; letter-spacing: 0.04em; }
+      p { color: #b7c8ce; }
+
+      .topbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
+        align-items: start;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .topbar p { margin: 0.35rem 0 0; }
+      .header-tools { display: grid; width: 100%; gap: 0.55rem; justify-self: end; }
+      .header-controls { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 0.75rem; }
+      .header-control-button { width: auto; margin: 0; padding: 0.55rem 0.8rem; white-space: nowrap; }
+      .header-resource-heading { margin: 0; color: #b7c8ce; font-size: 0.8rem; text-align: right; }
+      .header-resources { margin: 0; }
+
+      .game-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 260px;
+        align-items: start;
+        gap: 1rem;
+      }
+
+      .map-frame {
+        overflow: hidden;
+        border: 1px solid #28a9c5;
+        border-radius: 0.75rem;
+        background: #07131b;
+        box-shadow: 0 0 1.4rem #12bce433, 0 1rem 3rem #0008;
+      }
+
+      canvas { display: block; width: 100%; height: auto; cursor: crosshair; }
+
+      .panel {
+        padding: 1rem;
+        border: 1px solid #344850;
+        border-radius: 0.75rem;
+        background: #17252d;
+      }
+
+      .panel h2 { margin: 0 0 0.75rem; font-size: 1.1rem; }
+      .resources { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin-bottom: 1rem; }
+      .resource {
+        padding: 0.55rem 0.25rem;
+        border-radius: 0.45rem;
+        background: #22343c;
+        text-align: center;
+        font-size: 0.8rem;
+      }
+
+      .resource strong { display: block; font-size: 1.1rem; }
+      .tower-list { display: grid; gap: 0.55rem; }
+      .trader-panel {
+        margin: 0.8rem 0;
+        padding: 0.75rem;
+        border: 1px solid #977b4f;
+        border-radius: 0.55rem;
+        background: #342d22;
+      }
+
+      .trader-heading { display: flex; align-items: center; gap: 0.6rem; }
+      .trader-heading h3 { margin: 0; font-size: 0.95rem; }
+      .trader-avatar {
+        position: relative;
+        display: block;
+        width: 1.6rem;
+        height: 1.5rem;
+        margin-top: 0.3rem;
+        border: 2px solid #17252d;
+        border-radius: 0.15rem;
+        background: #d29b53;
+      }
+
+      .trader-avatar::before {
+        position: absolute;
+        top: -0.5rem;
+        left: 0.3rem;
+        width: 0.8rem;
+        height: 0.5rem;
+        border: 2px solid #17252d;
+        border-bottom: 0;
+        background: #202a31;
+        content: "";
+      }
+
+      .trader-avatar::after {
+        position: absolute;
+        top: -0.15rem;
+        left: 0.12rem;
+        width: 1.2rem;
+        height: 0.16rem;
+        border: 1px solid #17252d;
+        border-radius: 0.1rem;
+        background: #202a31;
+        content: "";
+      }
+
+      .trader-panel p { margin: 0.55rem 0; font-size: 0.78rem; line-height: 1.4; }
+      .trader-options { display: grid; gap: 0.4rem; }
+      .trader-notification {
+        margin: 0.65rem 0 0;
+        padding: 0.55rem 0.75rem;
+        border: 1px solid #977b4f;
+        border-radius: 0.45rem;
+        background: #342d22;
+        color: #f1d29b;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .trader-button {
+        padding: 0.5rem;
+        border: 1px solid #806c48;
+        border-radius: 0.4rem;
+        background: #4a3e2d;
+        color: inherit;
+        font: inherit;
+        font-size: 0.75rem;
+        cursor: pointer;
+      }
+
+      .trader-button:hover:not(:disabled) { background: #605039; }
+      .trader-button:focus-visible { outline: 2px solid #f1d29b; outline-offset: 2px; }
+      .trader-button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+      .tower-option, .action-button {
+        width: 100%;
+        border: 1px solid #455b64;
+        border-radius: 0.55rem;
+        background: #203139;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .tower-option {
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr);
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.6rem;
+      }
+
+      .tower-option:hover, .action-button:hover:not(:disabled) { background: #2b424b; }
+      .tower-option[aria-pressed="true"] { border-color: #9af4c5; box-shadow: 0 0 0 1px #9af4c5; }
+      .tower-option:focus-visible, .action-button:focus-visible { outline: 2px solid #9af4c5; outline-offset: 2px; }
+
+      .tower-icon {
+        display: grid;
+        width: 2rem;
+        height: 2rem;
+        place-items: center;
+      }
+
+      .tower-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
+      .shape { display: block; width: 1.2rem; height: 1.2rem; background: currentColor; }
+      .shape.gunner { color: #41d7c3; border-radius: 50%; }
+      .shape.lance { color: #f5c85a; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+      .shape.devastator { color: #f07885; border-radius: 0.15rem; }
+      .tower-name { display: block; font-weight: 700; }
+      .tower-cost { display: block; margin-top: 0.15rem; color: #b7c8ce; font-size: 0.72rem; }
+      .tower-details { display: block; margin-top: 0.35rem; color: #a6c1ca; font-size: 0.72rem; line-height: 1.45; }
+      .game-details {
+        margin-top: 1rem;
+        padding-top: 0.8rem;
+        border-top: 1px solid #344850;
+      }
+
+      .game-details h2 { margin-bottom: 0.5rem; }
+      .game-details p { margin: 0.45rem 0; color: #b7c8ce; font-size: 0.78rem; line-height: 1.45; }
+
+      .action-button {
+        margin-top: 0.9rem;
+        padding: 0.7rem 0.8rem;
+        border-color: #4a9d82;
+        background: #24634f;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .action-button.secondary { margin-top: 0.5rem; border-color: #455b64; background: #203139; }
+      .action-button.sell { border-color: #a5535a; background: #71343b; }
+      .header-controls .header-control-button { width: auto; margin: 0; padding: 0.55rem 0.8rem; white-space: nowrap; }
+      .action-button:disabled { opacity: 0.5; cursor: not-allowed; }
+      #selected-tower { margin: 0.7rem 0 0; font-size: 0.85rem; }
+      #game-status { min-height: 3.2em; margin: 0.75rem 0 0; font-size: 0.85rem; }
+      #game-status[data-error="true"] { color: #ff9a9a; }
+      .help { margin: 0.8rem 0 0; font-size: 0.78rem; line-height: 1.5; }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+        padding: 0;
+        list-style: none;
+        font-size: 0.85rem;
+      }
+
+      .legend li { display: inline-flex; align-items: center; gap: 0.5rem; }
+      .swatch { width: 1rem; height: 1rem; border: 1px solid #ffffff50; border-radius: 0.2rem; }
+      .grass { background: #081720; }
+      .road { background: #43d9f2; }
+      .buildable { background: #102632; }
+      .start { background: #ff548e; }
+      .end { background: #c176ff; }
+      .border-tile { background: #164858; }
+
+      @media (max-width: 1000px) {
+        body { padding: 1rem; }
+        .game-layout { grid-template-columns: 1fr; }
+      }
+
+      @media (max-width: 760px) {
+        .topbar { grid-template-columns: minmax(0, 1fr); }
+        .tower-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .tower-option { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      }
+
+      @media (max-width: 440px) {
+        .tower-list { grid-template-columns: 1fr; }
+        .tower-option { grid-template-columns: 2rem minmax(0, 1fr); justify-items: start; text-align: left; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="topbar">
+        <div>
+          <h1>Outpost Zero</h1>
+          <p>Build your defense. Protect the base.</p>
+        </div>
+        <div class="header-tools">
+          <div class="header-controls">
+            <button id="speed-button" class="action-button secondary header-control-button" type="button" aria-pressed="false" disabled>2× Speed</button>
+            <button id="wave-button" class="action-button header-control-button" type="button" disabled>Start Wave</button>
+            <button id="sell-button" class="action-button sell header-control-button" type="button" disabled>Sell Tower · 50% refund</button>
+          </div>
+          <div>
+            <h2 class="header-resource-heading">Resources</h2>
+            <div class="resources header-resources" aria-live="polite">
+              <div class="resource">Scrap<strong id="scrap-count">3</strong></div>
+              <div class="resource">Cores<strong id="core-count">1</strong></div>
+              <div class="resource">Engines<strong id="engine-count">1</strong></div>
+              <div class="resource">Tokens<strong id="token-count">0</strong></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="game-layout" aria-label="Tower defense game">
+        <div>
+          <div class="map-frame">
+            <canvas id="game-map">Your browser does not support canvas.</canvas>
+          </div>
+          <p id="trader-notification" class="trader-notification" role="status" hidden></p>
+          <ul class="legend" aria-label="Map tile legend">
+            <li><span class="swatch grass" aria-hidden="true"></span>Grass</li>
+            <li><span class="swatch road" aria-hidden="true"></span>Enemy route</li>
+            <li><span class="swatch buildable" aria-hidden="true"></span>Build site</li>
+            <li><span class="swatch start" aria-hidden="true"></span>Entrance</li>
+            <li><span class="swatch end" aria-hidden="true"></span>Base</li>
+            <li><span class="swatch border-tile" aria-hidden="true"></span>Map border</li>
+          </ul>
+        </div>
+
+        <aside class="panel" aria-label="Tower shop and game controls">
+          <section id="trader-panel" class="trader-panel" aria-label="Milestone trader" hidden>
+            <div class="trader-heading">
+              <span class="trader-avatar" aria-hidden="true"></span>
+              <h3>Milestone Trader</h3>
+            </div>
+            <p id="trader-wave">Trade before the next milestone wave.</p>
+            <div class="trader-options" role="group" aria-label="Exchange resources for tokens">
+              <button class="trader-button" type="button" data-resource="0">Trade 1 scrap for 1 token</button>
+              <button class="trader-button" type="button" data-resource="1">Trade 1 core for 3 tokens</button>
+              <button class="trader-button" type="button" data-resource="2">Trade 1 engine for 5 tokens</button>
+            </div>
+          </section>
+
+          <h2>Choose a tower</h2>
+          <div class="tower-list" role="group" aria-label="Select a tower to place">
+            <button class="tower-option" type="button" data-tower="gunner" aria-pressed="false">
+              <span class="tower-icon"><img src="./sprites/towers/Gunner%20tower%20V1.png" alt=""></span>
+              <span>
+                <span class="tower-name">Gunner</span>
+                <span class="tower-cost">3 scrap · 1 core · 1 engine</span>
+                <span class="tower-details">Pea shooter · range 1.35 tiles · 3 damage/shot · 2 shots/s<br>Sell blast: 8 damage nearby</span>
+              </span>
+            </button>
+            <button class="tower-option" type="button" data-tower="lance" aria-pressed="false">
+              <span class="tower-icon"><img src="./sprites/towers/Beam%20tower%20V1.png" alt=""></span>
+              <span>
+                <span class="tower-name">Lance</span>
+                <span class="tower-cost">5 scrap · 2 cores · 3 engines</span>
+                <span class="tower-details">Piercing beam · range 2 tiles · 2 DPS · 4 shots/s</span>
+              </span>
+            </button>
+            <button class="tower-option" type="button" data-tower="devastator" aria-pressed="false">
+              <span class="tower-icon"><img src="./sprites/towers/Aoe%20tower%20V1.png" alt=""></span>
+              <span>
+                <span class="tower-name">Devastator</span>
+                <span class="tower-cost">7 scrap · 3 cores · 5 engines</span>
+                <span class="tower-details">Area blast · range 1.2 tiles · 7 damage/shot · 6 shots/s<br>Blast radius: 0.68 tiles</span>
+              </span>
+            </button>
+          </div>
+          <p id="selected-tower">No tower selected.</p>
+          <p id="selected-tower">No tower selected.</p>
+          <button id="restart-button" class="action-button secondary" type="button" hidden>Restart</button>
+          <p id="game-status" role="status" aria-live="polite">Loading map…</p>
+          <div class="game-details" aria-label="Game rules and enemy details">
+            <h2>Threat intel</h2>
+            <p><strong>Normie</strong> · waves 1+ · 10 HP · 58 px/s. Health and speed increase every 5 waves.</p>
+            <p><strong>Heavy</strong> · waves 3+ · 24 HP · 34 px/s. Has more health, moves slower, and shields nearby Normies from 50% of incoming damage.</p>
+            <p><strong>Weak Cavalry</strong> · waves 5+ · 6 HP · 88 px/s. Fast-moving but fragile; sprite size 1 tile.</p>
+            <p><strong>Strong Cavalry</strong> · waves 10+ · 30 HP · 70 px/s. Tougher than Weak Cavalry; sprite size 1 tile.</p>
+            <p><strong>Waves:</strong> 3 enemies to start, +2 per wave (up to 500). From wave 10, every tenth spawn is Strong Cavalry; other fifth spawns from wave 5 are Weak Cavalry; every third remaining spawn from wave 3 is Heavy.</p>
+            <p><strong>Rewards:</strong> +1 scrap per kill, +1 core every 3 kills, and +1 engine every 5 kills. Enemy health and speed increase by 2 every 5 waves.</p>
+            <p><strong>Milestone trader:</strong> Click the base to open the trader before waves 5, 10, 15, etc. Trade 1 scrap for 1 token, 1 core for 3 tokens, or 1 engine for 5 tokens.</p>
+            <p><strong>Objective:</strong> Keep the base alive. 10 enemies reaching it ends the game. Starting resources: 3 scrap, 1 core, 1 engine.</p>
+            <p class="help">Choose a tower, then click a pale-green build site. Click a placed tower to select it for sale. Sales refund half the cost (rounded up); selling a Gunner damages nearby enemies.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module">
+      import { loadMapConfiguration, renderMap } from "./Map_loader.js";
+
+      const TOWERS = {
+        gunner: { name: "Gunner", cost: [3, 1, 1], color: "#41d7c3", range: 1.35, damage: 3, rate: 2, image: "./sprites/towers/Gunner%20tower%20V1.png" },
+        lance: { name: "Lance", cost: [5, 2, 3], color: "#f5c85a", range: 2, damage: 0.5, rate: 4, image: "./sprites/towers/Beam%20tower%20V1.png" },
+        devastator: { name: "Devastator", cost: [7, 3, 5], color: "#f07885", range: 1.2, damage: 7, rate: 6, image: "./sprites/towers/Aoe%20tower%20V1.png" },
+      };
+      const resources = [3, 1, 1];
+      const TRADER_RATES = [1, 3, 5];
+      const ENEMY_SPRITES = {
+        light: "./sprites/enemies/Light%20enemies.png",
+        heavy: "./sprites/enemies/Heavy%20enemies.png",
+        cavalry: "./sprites/enemies/Weak%20Calveries.png",
+        "strong-cavalry": "./sprites/enemies/Strong%20Calveries.png",
+      };
+      const towers = [];
+      const enemies = [];
+      const effects = [];
+      const canvas = document.querySelector("#game-map");
+      const status = document.querySelector("#game-status");
+      const waveButton = document.querySelector("#wave-button");
+      const speedButton = document.querySelector("#speed-button");
+      const sellButton = document.querySelector("#sell-button");
+      const selectedTowerLabel = document.querySelector("#selected-tower");
+      const restartButton = document.querySelector("#restart-button");
+      const towerButtons = [...document.querySelectorAll("[data-tower]")];
+      const traderPanel = document.querySelector("#trader-panel");
+      const traderWaveLabel = document.querySelector("#trader-wave");
+      const traderNotification = document.querySelector("#trader-notification");
+      const traderButtons = [...document.querySelectorAll(".trader-button")];
+      const tokenLabel = document.querySelector("#token-count");
+      const resourceLabels = [
+        document.querySelector("#scrap-count"),
+        document.querySelector("#core-count"),
+        document.querySelector("#engine-count"),
+      ];
+
+      let map;
+      let background;
+      let traderOpen = false;
+      let tokens = 0;
+      let enemySprites = {};
+      let selectedTower = null;
+      let selectedPlacedTower = null;
+      let route = [];
+      let wave = 0;
+      let waveRemaining = 0;
+      let spawnedThisWave = 0;
+      let spawnTimer = 0;
+      let gameSpeed = 1;
+      let active = false;
+      let gameOver = false;
+      let lives = 10;
+      let defeated = 0;
+      let lastFrame = 0;
+
+      const setStatus = (message) => { status.textContent = message; };
+      const isTraderAvailable = () => !active && !gameOver && wave > 0 && wave % 5 === 4;
+      const tileWidth = () => map.width / map.rows[0].length;
+      const tileHeight = () => map.height / map.rows.length;
+      const tileCenter = ({ row, column }) => ({
+        x: (column + 0.5) * tileWidth(),
+        y: (row + 0.5) * tileHeight(),
+      });
+
+      function loadImage(source) {
+        return new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => {
+            const spriteCanvas = document.createElement("canvas");
+            spriteCanvas.width = image.naturalWidth;
+            spriteCanvas.height = image.naturalHeight;
+            const context = spriteCanvas.getContext("2d", { willReadFrequently: true });
+            if (!context) {
+              reject(new Error(`Could not read game sprite "${source}".`));
+              return;
+            }
+
+            context.drawImage(image, 0, 0);
+            const pixels = context.getImageData(0, 0, image.naturalWidth, image.naturalHeight).data;
+            let left = image.naturalWidth;
+            let top = image.naturalHeight;
+            let right = -1;
+            let bottom = -1;
+
+            for (let y = 0; y < image.naturalHeight; y += 1) {
+              for (let x = 0; x < image.naturalWidth; x += 1) {
+                if (pixels[(y * image.naturalWidth + x) * 4 + 3] === 0) continue;
+                left = Math.min(left, x);
+                top = Math.min(top, y);
+                right = Math.max(right, x);
+                bottom = Math.max(bottom, y);
+              }
+            }
+
+            if (right < left || bottom < top) {
+              reject(new Error(`Game sprite "${source}" has no visible pixels.`));
+              return;
+            }
+
+            resolve({
+              image,
+              bounds: {
+                x: left,
+                y: top,
+                width: right - left + 1,
+                height: bottom - top + 1,
+              },
+            });
+          };
+          image.onerror = () => reject(new Error(`Could not load game sprite "${source}".`));
+          image.src = source;
+        });
+      }
+
+      function drawSprite(context, sprite, x, y, maxWidth, maxHeight) {
+        const { bounds } = sprite;
+        const scale = Math.min(maxWidth / bounds.width, maxHeight / bounds.height);
+        const width = bounds.width * scale;
+        const height = bounds.height * scale;
+        context.drawImage(
+          sprite.image,
+          bounds.x,
+          bounds.y,
+          bounds.width,
+          bounds.height,
+          x - width / 2,
+          y - height / 2,
+          width,
+          height,
+        );
+        return { width, height };
+      }
+
+      function updateResources() {
+        resources.forEach((amount, index) => { resourceLabels[index].textContent = amount; });
+        tokenLabel.textContent = tokens;
+        updateTrader();
+      }
+
+      function updateTrader() {
+        const available = isTraderAvailable();
+        traderNotification.hidden = !available;
+        traderPanel.hidden = !available || !traderOpen;
+        if (available) traderWaveLabel.textContent = `Trade before wave ${wave + 1}.`;
+        traderNotification.textContent = `Trader is at the base! Click the base to trade before wave ${wave + 1}.`;
+        traderButtons.forEach((button) => {
+          const resourceIndex = Number(button.dataset.resource);
+          button.disabled = !available || resources[resourceIndex] < 1;
+        });
+      }
+
+      function updateTowerSelection() {
+        sellButton.disabled = !selectedPlacedTower || gameOver;
+        selectedTowerLabel.textContent = selectedPlacedTower
+          ? `${selectedPlacedTower.definition.name} selected · ${selectedPlacedTower.row + 1}, ${selectedPlacedTower.column + 1}`
+          : "No tower selected.";
+      }
+
+      function updateMapBackground() {
+        renderMap(background, map, {
+          theme: "futuristic",
+          occupiedBuildSites: towers,
+        });
+      }
+
+      function findRoute() {
+        const key = ({ row, column }) => `${row},${column}`;
+        const start = map.start;
+        const endKey = key(map.end);
+        const queue = [start];
+        const previous = new Map([[key(start), null]]);
+        const directions = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+        for (let cursor = 0; cursor < queue.length; cursor += 1) {
+          const current = queue[cursor];
+          const currentKey = key(current);
+          if (currentKey === endKey) break;
+
+          for (const [rowStep, columnStep] of directions) {
+            const next = { row: current.row + rowStep, column: current.column + columnStep };
+            const tile = map.rows[next.row]?.[next.column];
+            const nextKey = key(next);
+            if ((tile === 1 || tile === 4) && !previous.has(nextKey)) {
+              previous.set(nextKey, currentKey);
+              queue.push(next);
+            }
+          }
+        }
+
+        if (!previous.has(endKey)) throw new Error("There is no connected road from the entrance to the base.");
+        const path = [];
+        let currentKey = endKey;
+        while (currentKey) {
+          const [row, column] = currentKey.split(",").map(Number);
+          path.unshift({ row, column });
+          currentKey = previous.get(currentKey);
+        }
+        return path;
+      }
+
+      function drawTower(context, tower) {
+        const { x, y, definition } = tower;
+        const unit = Math.min(tileWidth(), tileHeight());
+        const size = unit * 0.42;
+        context.save();
+        context.translate(x, y);
+        if (tower === selectedPlacedTower) {
+          context.beginPath();
+          context.arc(0, 0, definition.range * tileWidth(), 0, Math.PI * 2);
+          context.strokeStyle = "rgba(233, 255, 244, 0.8)";
+          context.lineWidth = Math.max(2, unit * 0.025);
+          context.stroke();
+        }
+        if (definition.sprite) {
+          drawSprite(context, definition.sprite, 0, 0, unit * 0.9, unit * 0.9);
+          context.restore();
+          return;
+        }
+
+        context.fillStyle = definition.color;
+        context.strokeStyle = "#102029";
+        context.lineWidth = 4;
+        context.beginPath();
+        if (definition.shape === "circle") {
+          context.arc(0, 0, size, 0, Math.PI * 2);
+        } else if (definition.shape === "triangle") {
+          context.moveTo(0, -size * 1.15);
+          context.lineTo(size, size * 0.8);
+          context.lineTo(-size, size * 0.8);
+          context.closePath();
+        } else {
+          context.rect(-size * 0.8, -size * 0.8, size * 1.6, size * 1.6);
+        }
+        context.fill();
+        context.stroke();
+        context.restore();
+      }
+
+      function draw() {
+        const context = canvas.getContext("2d");
+        context.imageSmoothingEnabled = false;
+        context.drawImage(background, 0, 0);
+        const unit = Math.min(tileWidth(), tileHeight());
+
+        for (const tower of towers) drawTower(context, tower);
+
+        for (const enemy of enemies) {
+          const spriteScale = enemy.type === "strong-cavalry" || enemy.type === "cavalry"
+            ? 1
+            : enemy.type === "heavy" ? 0.5 : 0.4;
+          const spriteSize = unit * spriteScale;
+          let visibleSize;
+          if (enemy.type === "heavy") {
+            context.beginPath();
+            context.arc(enemy.x, enemy.y, spriteSize * 0.62, 0, Math.PI * 2);
+            context.fillStyle = "rgba(91, 220, 244, 0.12)";
+            context.fill();
+            context.strokeStyle = "rgba(91, 220, 244, 0.7)";
+            context.lineWidth = Math.max(2, unit * 0.035);
+            context.stroke();
+          }
+
+          visibleSize = drawSprite(context, enemy.sprite, enemy.x, enemy.y, spriteSize, spriteSize);
+          const healthBarWidth = Math.max(unit * 0.34, visibleSize.width * 1.1);
+          const healthBarY = enemy.y - visibleSize.height / 2 - unit * 0.08;
+          context.fillStyle = "#1b2529";
+          context.fillRect(enemy.x - healthBarWidth / 2, healthBarY, healthBarWidth, unit * 0.05);
+          context.fillStyle = enemy.type === "heavy" ? "#77eaff" : "#ff687d";
+          context.fillRect(enemy.x - healthBarWidth / 2, healthBarY, healthBarWidth * Math.max(0, enemy.hp / enemy.maxHp), unit * 0.05);
+        }
+
+        for (const effect of effects) {
+          const alpha = Math.max(0, effect.remaining / effect.duration);
+          context.globalAlpha = alpha;
+          context.beginPath();
+          if (effect.type === "beam" || effect.type === "lance-beam") {
+            context.moveTo(effect.from.x, effect.from.y);
+            context.lineTo(effect.to.x, effect.to.y);
+            if (effect.type === "lance-beam") {
+              context.strokeStyle = "rgba(83, 225, 255, 0.35)";
+              context.lineWidth = Math.max(8, unit * 0.13);
+              context.stroke();
+              context.strokeStyle = effect.color;
+              context.lineWidth = Math.max(4, unit * 0.065);
+              context.stroke();
+              context.strokeStyle = "#e8fcff";
+              context.lineWidth = Math.max(2, unit * 0.025);
+            } else {
+              context.strokeStyle = effect.color;
+              context.lineWidth = Math.max(3, unit * 0.04);
+            }
+            context.stroke();
+          } else {
+            context.arc(effect.x, effect.y, unit * (1.3 - alpha * 0.35), 0, Math.PI * 2);
+            context.strokeStyle = effect.color;
+            context.lineWidth = Math.max(3, unit * 0.04);
+            context.stroke();
+          }
+          context.globalAlpha = 1;
+        }
+
+        if (isTraderAvailable() && map.end) {
+          const { x, y } = tileCenter(map.end);
+          const unit = Math.min(tileWidth(), tileHeight());
+          const bodySize = unit * 0.36;
+          context.save();
+          context.translate(x, y);
+          context.fillStyle = "#d29b53";
+          context.strokeStyle = "#17252d";
+          context.lineWidth = Math.max(2, unit * 0.025);
+          context.fillRect(-bodySize / 2, -bodySize / 2 + unit * 0.08, bodySize, bodySize);
+          context.strokeRect(-bodySize / 2, -bodySize / 2 + unit * 0.08, bodySize, bodySize);
+          context.fillStyle = "#202a31";
+          context.fillRect(-unit * 0.13, -unit * 0.34, unit * 0.26, unit * 0.19);
+          context.fillRect(-unit * 0.2, -unit * 0.17, unit * 0.4, unit * 0.06);
+          context.fillStyle = "#f1d29b";
+          context.font = `700 ${unit * 0.11}px system-ui`;
+          context.textAlign = "center";
+          context.fillText("TRADER", 0, unit * 0.31);
+          context.restore();
+        }
+      }
+
+      function awardKill() {
+        defeated += 1;
+        resources[0] += 1;
+        if (defeated % 3 === 0) resources[1] += 1;
+        if (defeated % 5 === 0) resources[2] += 1;
+        updateResources();
+      }
+
+      function spawnEnemy() {
+        const first = tileCenter(route[0]);
+        const isStrongCavalrySpawn = wave >= 10 && spawnedThisWave % 10 === 9;
+        const isCavalrySpawn = wave >= 5 && spawnedThisWave % 5 === 4;
+        const type = isStrongCavalrySpawn
+          ? "strong-cavalry"
+          : isCavalrySpawn
+            ? "cavalry"
+            : wave >= 3 && spawnedThisWave % 3 === 2 ? "heavy" : "light";
+        const difficultyStep = Math.floor((wave - 1) / 5);
+        const maxHp = type === "heavy"
+          ? 24 + difficultyStep * 2
+          : type === "strong-cavalry"
+            ? 30 + difficultyStep * 2
+            : type === "cavalry" ? 6 + difficultyStep * 2 : 10 + difficultyStep * 2;
+        enemies.push({
+          type,
+          x: first.x,
+          y: first.y,
+          pathIndex: 1,
+          hp: maxHp,
+          maxHp,
+          speed: type === "heavy"
+            ? 34 + difficultyStep * 2
+            : type === "strong-cavalry"
+              ? 70 + difficultyStep * 2
+              : type === "cavalry" ? 88 + difficultyStep * 2 : 58 + difficultyStep * 2,
+          sprite: enemySprites[type],
+        });
+        spawnedThisWave += 1;
+      }
+
+      function hitEnemy(enemy, damage) {
+        const protectedByHeavy = enemy.type === "light" && enemies.some(
+          (other) => other.type === "heavy" && Math.hypot(other.x - enemy.x, other.y - enemy.y) <= tileWidth() * 0.68,
+        );
+        enemy.hp -= protectedByHeavy ? damage * 0.5 : damage;
+        if (enemy.hp <= 0) {
+          enemies.splice(enemies.indexOf(enemy), 1);
+          awardKill();
+        }
+      }
+
+      function update(delta) {
+        if (active && !gameOver) {
+          spawnTimer -= delta;
+          if (waveRemaining > 0 && spawnTimer <= 0) {
+            spawnEnemy();
+            waveRemaining -= 1;
+            spawnTimer = 0.9;
+          }
+
+          for (let index = enemies.length - 1; index >= 0; index -= 1) {
+            const enemy = enemies[index];
+            const target = tileCenter(route[enemy.pathIndex]);
+            const dx = target.x - enemy.x;
+            const dy = target.y - enemy.y;
+            const distance = Math.hypot(dx, dy);
+            const step = enemy.speed * delta;
+            if (distance <= step) {
+              enemy.x = target.x;
+              enemy.y = target.y;
+              enemy.pathIndex += 1;
+              if (enemy.pathIndex >= route.length) {
+                enemies.splice(index, 1);
+                lives -= 1;
+                if (lives <= 0) {
+                  lives = 0;
+                  active = false;
+                  gameOver = true;
+                  waveButton.disabled = true;
+                  speedButton.disabled = true;
+                  restartButton.hidden = false;
+                  setStatus(`Base lost after wave ${wave}. ${defeated} enemies defeated.`);
+                } else {
+                  setStatus(`Wave ${wave} · Base integrity: ${lives}/${10}`);
+                }
+              }
+            } else {
+              enemy.x += (dx / distance) * step;
+              enemy.y += (dy / distance) * step;
+            }
+          }
+
+          for (const tower of towers) {
+            tower.cooldown -= delta;
+            if (tower.cooldown > 0) continue;
+            const range = tower.definition.range * tileWidth();
+            const targets = enemies
+              .filter((enemy) => Math.hypot(enemy.x - tower.x, enemy.y - tower.y) <= range)
+              .sort((a, b) => b.pathIndex - a.pathIndex);
+            const target = targets[0];
+            if (!target) continue;
+
+            tower.cooldown = 1 / tower.definition.rate;
+            if (tower.key === "devastator") {
+              const blastRadius = tileWidth() * 0.68;
+              const blastTargets = enemies.filter((enemy) => Math.hypot(enemy.x - target.x, enemy.y - target.y) <= blastRadius);
+              blastTargets.forEach((enemy) => hitEnemy(enemy, tower.definition.damage));
+              effects.push({ type: "blast", x: target.x, y: target.y, color: tower.definition.color, remaining: 0.22, duration: 0.22 });
+            } else if (tower.key === "lance") {
+              const dx = target.x - tower.x;
+              const dy = target.y - tower.y;
+              const lengthSquared = dx * dx + dy * dy;
+              const pierced = enemies.filter((enemy) => {
+                const projection = ((enemy.x - tower.x) * dx + (enemy.y - tower.y) * dy) / lengthSquared;
+                if (projection < 0 || projection > 1) return false;
+                const closestX = tower.x + projection * dx;
+                const closestY = tower.y + projection * dy;
+                return Math.hypot(enemy.x - closestX, enemy.y - closestY) < tileWidth() * 0.16;
+              });
+              pierced.forEach((enemy) => hitEnemy(enemy, tower.definition.damage));
+              effects.push({ type: "lance-beam", from: { x: tower.x, y: tower.y }, to: { x: target.x, y: target.y }, color: tower.definition.color, remaining: 0.3, duration: 0.3 });
+            } else {
+              hitEnemy(target, tower.definition.damage);
+              effects.push({ type: "beam", from: { x: tower.x, y: tower.y }, to: { x: target.x, y: target.y }, color: tower.definition.color, remaining: 0.1, duration: 0.1 });
+            }
+          }
+
+          if (active && waveRemaining === 0 && enemies.length === 0) {
+            active = false;
+            waveButton.disabled = false;
+            updateTrader();
+            waveButton.textContent = isTraderAvailable() ? `Start Wave ${wave + 1}` : "Start Next Wave";
+            setStatus(`Wave ${wave} cleared! ${defeated} enemies defeated. Base integrity: ${lives}/10.${isTraderAvailable() ? ` The trader is ready before wave ${wave + 1}.` : ""}`);
+          }
+        }
+
+        for (let index = effects.length - 1; index >= 0; index -= 1) {
+          effects[index].remaining -= delta;
+          if (effects[index].remaining <= 0) effects.splice(index, 1);
+        }
+      }
+
+      function frame(time) {
+        const delta = Math.min((time - lastFrame) / 1000, 0.05);
+        lastFrame = time;
+        update(delta * gameSpeed);
+        draw();
+        requestAnimationFrame(frame);
+      }
+
+      towerButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const key = button.dataset.tower;
+          selectedTower = selectedTower === key ? null : key;
+          selectedPlacedTower = null;
+          updateTowerSelection();
+          towerButtons.forEach((option) => option.setAttribute("aria-pressed", String(option.dataset.tower === selectedTower)));
+          if (selectedTower) {
+            const definition = TOWERS[selectedTower];
+            setStatus(`${definition.name} selected. Click an empty pale-green build site to place it.`);
+          } else {
+            setStatus("Tower selection cancelled.");
+          }
+        });
+      });
+
+      canvas.addEventListener("click", (event) => {
+        if (!map || gameOver) return;
+        const bounds = canvas.getBoundingClientRect();
+        const column = Math.floor(((event.clientX - bounds.left) / bounds.width) * map.rows[0].length);
+        const row = Math.floor(((event.clientY - bounds.top) / bounds.height) * map.rows.length);
+        if (row === map.end.row && column === map.end.column && isTraderAvailable()) {
+          traderOpen = true;
+          updateTrader();
+          setStatus(`The trader is at the base. Trade your resources before wave ${wave + 1}.`);
+          return;
+        }
+
+        const placedTower = towers.find((tower) => tower.row === row && tower.column === column);
+        if (placedTower) {
+          selectedTower = null;
+          towerButtons.forEach((button) => button.setAttribute("aria-pressed", "false"));
+          selectedPlacedTower = selectedPlacedTower === placedTower ? null : placedTower;
+          updateTowerSelection();
+          setStatus(selectedPlacedTower
+            ? `${placedTower.definition.name} selected. Sell it for a half-cost refund${placedTower.key === "gunner" ? " and a blast against nearby enemies" : ""}.`
+            : "Tower selection cleared.");
+          return;
+        }
+
+        selectedPlacedTower = null;
+        updateTowerSelection();
+        if (!selectedTower) {
+          setStatus("Choose a tower to build, or click a placed tower to sell it.");
+          return;
+        }
+
+        if (map.rows[row]?.[column] !== 2) {
+          setStatus("Towers can only be placed on pale-green build sites.");
+          return;
+        }
+        if (towers.some((tower) => tower.row === row && tower.column === column)) {
+          setStatus("That build site is already occupied.");
+          return;
+        }
+
+        const definition = TOWERS[selectedTower];
+        if (definition.cost.some((cost, index) => resources[index] < cost)) {
+          setStatus(`Not enough resources for the ${definition.name}. Defeat enemies to earn more.`);
+          return;
+        }
+
+        definition.cost.forEach((cost, index) => { resources[index] -= cost; });
+        const position = tileCenter({ row, column });
+        towers.push({ ...position, definition, key: selectedTower, row, column, cooldown: 0 });
+        updateMapBackground();
+        updateResources();
+        setStatus(`${definition.name} placed. Choose another tower or start the wave.`);
+      });
+
+      sellButton.addEventListener("click", () => {
+        if (!selectedPlacedTower || gameOver) return;
+
+        const tower = selectedPlacedTower;
+        const towerIndex = towers.indexOf(tower);
+        if (towerIndex === -1) {
+          selectedPlacedTower = null;
+          updateTowerSelection();
+          throw new Error("Cannot sell a tower that is no longer on the map.");
+        }
+
+        towers.splice(towerIndex, 1);
+        updateMapBackground();
+        const refund = tower.definition.cost.map((cost) => Math.ceil(cost / 2));
+        refund.forEach((amount, index) => { resources[index] += amount; });
+        updateResources();
+        selectedPlacedTower = null;
+        updateTowerSelection();
+
+        let blastMessage = "";
+        if (tower.key === "gunner") {
+          const blastRadius = tileWidth();
+          const nearbyEnemies = enemies.filter(
+            (enemy) => Math.hypot(enemy.x - tower.x, enemy.y - tower.y) <= blastRadius,
+          );
+          nearbyEnemies.forEach((enemy) => {
+            hitEnemy(enemy, 8);
+          });
+          blastMessage = nearbyEnemies.length > 0
+            ? ` Its blast hit ${nearbyEnemies.length} nearby ${nearbyEnemies.length === 1 ? "enemy" : "enemies"} for 8 damage.`
+            : " No enemies were caught in its blast.";
+          effects.push({
+            type: "blast",
+            x: tower.x,
+            y: tower.y,
+            color: tower.definition.color,
+            remaining: 0.3,
+            duration: 0.3,
+          });
+        }
+
+        const [scrap, cores, engines] = refund;
+        setStatus(`${tower.definition.name} sold. Refunded ${scrap} scrap, ${cores} ${cores === 1 ? "core" : "cores"}, and ${engines} ${engines === 1 ? "engine" : "engines"}.${blastMessage}`);
+      });
+
+      traderButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          if (!isTraderAvailable()) return;
+          const resourceIndex = Number(button.dataset.resource);
+          if (!Number.isInteger(resourceIndex) || resourceIndex < 0 || resourceIndex >= resources.length) {
+            throw new Error("Trader has an invalid resource selection.");
+          }
+          if (resources[resourceIndex] < 1) {
+            updateResources();
+            setStatus("You do not have enough of that resource to trade.");
+            return;
+          }
+
+          resources[resourceIndex] -= 1;
+          tokens += TRADER_RATES[resourceIndex];
+          updateResources();
+          const resourceNames = ["scrap", "core", "engine"];
+          const earned = TRADER_RATES[resourceIndex];
+          setStatus(`Trader exchanged 1 ${resourceNames[resourceIndex]} for ${earned} ${earned === 1 ? "token" : "tokens"}.`);
+        });
+      });
+
+      waveButton.addEventListener("click", () => {
+        if (active || gameOver) return;
+        wave += 1;
+        waveRemaining = Math.min(3 + (wave - 1) * 2, 500);
+        spawnedThisWave = 0;
+        spawnTimer = 0;
+        active = true;
+        traderOpen = false;
+        waveButton.disabled = true;
+        waveButton.textContent = `Wave ${wave} in progress`;
+        updateTrader();
+        setStatus(`Wave ${wave} started · ${waveRemaining} enemies incoming · Base integrity: ${lives}/10.`);
+      });
+
+      speedButton.addEventListener("click", () => {
+        gameSpeed = gameSpeed === 1 ? 2 : 1;
+        speedButton.setAttribute("aria-pressed", String(gameSpeed === 2));
+        speedButton.textContent = gameSpeed === 2 ? "1× Speed" : "2× Speed";
+        setStatus(gameSpeed === 2 ? "2× speed enabled." : "Normal speed enabled.");
+      });
+
+      restartButton.addEventListener("click", () => window.location.reload());
+
+      try {
+        await Promise.all(
+          Object.values(TOWERS)
+            .filter((definition) => definition.image)
+            .map(async (definition) => { definition.sprite = await loadImage(definition.image); }),
+        );
+        enemySprites = Object.fromEntries(
+          await Promise.all(
+            Object.entries(ENEMY_SPRITES).map(async ([type, source]) => [type, await loadImage(source)]),
+          ),
+        );
+        map = await loadMapConfiguration("./Map.configuration");
+        route = findRoute();
+        background = document.createElement("canvas");
+        updateMapBackground();
+        canvas.width = map.width;
+        canvas.height = map.height;
+        speedButton.disabled = false;
+        waveButton.disabled = false;
+        updateResources();
+        setStatus(`Map ready · Place a Gunner, then start wave 1. Base integrity: ${lives}/10.`);
+        lastFrame = performance.now();
+        requestAnimationFrame(frame);
+      } catch (error) {
+        status.dataset.error = "true";
+        setStatus(`Could not start the game: ${error.message}`);
+        console.error(error);
+      }
+    </script>
+  </body>
+</html>
