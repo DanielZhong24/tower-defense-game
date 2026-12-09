@@ -77,16 +77,16 @@ Describe the primary player flow from opening the game to viewing a score.
 
 | Tower | Cost | Role | Range | Damage | Fire rate | Special behavior |
 | --- | ---: | --- | ---: | ---: | ---: | --- |
-| Kobe Bryant | $100 | DPS - single target | 4 tiles | 24 | 1.0 shots/sec | Fadeaway shot; every fifth hit deals 2x damage to the same target. |
-| Stephen Curry | $125 | DPS - single target | 6 tiles | 18 | 1.6 shots/sec | Long range; shots have a 10% chance to chain to a second enemy for 50% damage. |
-| Kevin Durant | $150 | DPS - single target | 5 tiles | 42 | 0.8 shots/sec | High damage and ignores 15% of enemy armor. |
-| Michael Jordan | $175 | DPS - single target | 4 tiles | 55 | 0.7 shots/sec | Airborne shot cannot be blocked; deals 3x damage to bosses every eighth attack. |
+| Kobe Bryant | $100 | DPS - single target | 3 tiles | 24 | 1.0 shots/sec | Fadeaway shot; every fifth hit deals 2x damage to the same target. |
+| Stephen Curry | $125 | DPS - single target | 5 tiles | 18 | 1.6 shots/sec | Long range; shots have a 10% chance to chain to a second enemy for 50% damage. |
+| Kevin Durant | $150 | DPS - single target | 4 tiles | 42 | 0.8 shots/sec | High damage and ignores 15% of enemy armor. |
+| Michael Jordan | $175 | DPS - single target | 3 tiles | 55 | 0.7 shots/sec | Airborne shot cannot be blocked; deals 3x damage to bosses every eighth attack. |
 | Yao Ming | $125 | AOE | 3 tiles | 30 | 0.7 attacks/sec | Tall shot hits the primary target and all enemies within 1 tile. |
 | Shaquille O'Neal | $150 | AOE | 2 tiles | 70 | 0.45 attacks/sec | Paint domination: heavy splash damage and a 15% slow for 1.5 seconds. |
 | Giannis Antetokounmpo | $175 | AOE + debuff | 3 tiles | 38 | 0.8 attacks/sec | Eurostep sweep hits up to four enemies and reduces their speed by 20% for 2 seconds. |
 | Magic Johnson | $100 | Support | 3 tiles | 0 | N/A | Assist aura increases nearby towers' fire rate by 15%. |
 | Nikola Jokic | $125 | Support + debuff | 3 tiles | 12 | 0.5 assists/sec | Passes to the weakest nearby tower, reducing its next upgrade cost by 10%; also slows hit enemies by 10%. |
-| Larry Bird | $150 | Support + DPS | 5 tiles | 20 | 1.0 shots/sec | Three-point focus grants nearby DPS towers +10% range and deals bonus damage to slowed enemies. |
+| Larry Bird | $150 | Support + DPS | 4 tiles | 20 | 1.0 shots/sec | Three-point focus grants nearby DPS towers +10% range and deals bonus damage to slowed enemies. |
 
 Upgrade costs for every tower are shown as `Tier 2 / Tier 3`; tier 2 improves the tower's main statistic, and tier 3 unlocks or strengthens its special behavior:
 
@@ -128,17 +128,18 @@ enemyCount = 6 + floor(waveNumber * 1.5)
 
 ### Scoring formula
 
-Write the exact formula and explain each part.
+The game-over score is calculated from performance and the resources left in the
+bank:
 
 ```text
-finalScore = [your formula]
+finalScore = (enemiesDefeated * 100) + (completedWaves * 500) + (livesRemaining * 250) + cashRemaining
 ```
 
-- Enemies defeated: [Points]
-- Wave reached: [Points]
-- Remaining lives/base health: [Points]
-- Remaining resources: [Points]
-- Bonuses or penalties: [Points]
+- Enemies defeated: 100 points each.
+- Wave reached: 500 points for each completed wave.
+- Remaining lives/base health: 250 points per remaining life.
+- Remaining resources: 1 point per unspent dollar.
+- Bonuses or penalties: The regular wave bonus is cash; milestone boss rewards are also included in remaining cash.
 
 ### Score submission
 
