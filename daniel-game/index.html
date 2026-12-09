@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a30">
+    <title>Kingdom Defense | LeBron Tower Defense</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #101a30;
+            color: #fff8e8;
+            font-synthesis: none;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            background:
+                radial-gradient(ellipse at 50% 110%, #56331f 0, transparent 50%),
+                radial-gradient(ellipse at 12% 8%, #213b62 0, transparent 40%),
+                #101a30;
+        }
+
+        a { color: inherit; }
+        .topbar {
+            height: 76px;
+            padding: 0 clamp(1rem, 5vw, 5rem);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #ffffff1c;
+            background: #101a30d9;
+        }
+
+        .brand {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            color: #ffe28a;
+            font-size: 0.9rem;
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            color: #241a15;
+            background: linear-gradient(145deg, #ffe28a, #d19b35);
+            border: 2px solid #fff1be;
+            border-radius: 12px;
+            font-size: 1.2rem;
+        }
+
+        .nav-links { display: flex; align-items: center; gap: 1.5rem; }
+        .nav-links a {
+            color: #c3ccdc;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+        .nav-links a:hover { color: #ffe28a; }
+
+        .nav-play, .play-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            color: #21180e !important;
+            background: linear-gradient(135deg, #ffe28a, #edb84c);
+            border: 1px solid #fff0ba;
+            border-radius: 9px;
+            box-shadow: 0 7px 22px #edb84c30;
+            font-weight: 900;
+            text-decoration: none;
+            transition: transform 140ms ease, filter 140ms ease;
+        }
+        .nav-play { min-height: 42px; padding: 0 1rem; }
+        .play-button { min-height: 58px; padding: 0 1.5rem; font-size: 1rem; }
+        .nav-play:hover, .play-button:hover { filter: brightness(1.07); transform: translateY(-2px); }
+
+        main { overflow: hidden; }
+        .hero {
+            width: min(1180px, calc(100% - 2rem));
+            min-height: 640px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 0.86fr;
+            align-items: center;
+            gap: clamp(2rem, 7vw, 6rem);
+            padding: 4.5rem 0 5rem;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ffe28a;
+            font-size: 0.75rem;
+            font-weight: 900;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+        .eyebrow::before { width: 22px; height: 2px; content: ""; background: #ffe28a; }
+        h1 {
+            max-width: 680px;
+            margin: 1.2rem 0;
+            font-size: clamp(3rem, 7vw, 6.4rem);
+            letter-spacing: -0.07em;
+            line-height: 0.97;
+        }
+        h1 span {
+            display: block;
+            color: #ffe28a;
+            text-shadow: 0 6px 28px #edb84c25;
+        }
+        .hero-copy > p {
+            max-width: 510px;
+            color: #b7c1d2;
+            font-size: clamp(1rem, 1.7vw, 1.15rem);
+            line-height: 1.75;
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; margin-top: 2rem; }
+        .how-to-play { color: #d7deeb; font-size: 0.9rem; }
+        .how-to-play:hover { color: #ffe28a; }
+
+        .court-card {
+            position: relative;
+            min-height: 430px;
+            padding: 1.25rem;
+            overflow: hidden;
+            background:
+                linear-gradient(145deg, #203757db, #182b49ee),
+                #203757;
+            border: 1px solid #ffffff27;
+            border-radius: 24px;
+            box-shadow: 0 28px 80px #0007, inset 0 0 45px #ffffff08;
+            transform: rotate(1deg);
+        }
+        .court-card::before, .court-card::after {
+            position: absolute;
+            content: "";
+            border: 1px solid #ffe28a36;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .court-card::before { width: 360px; height: 360px; right: -80px; bottom: -180px; }
+        .court-card::after { width: 220px; height: 220px; right: -10px; bottom: -110px; }
+        .card-header { display: flex; justify-content: space-between; align-items: center; }
+        .card-header strong { color: #ffe28a; letter-spacing: 0.1em; text-transform: uppercase; }
+        .live-chip {
+            padding: 0.4rem 0.65rem;
+            color: #b8f5a1;
+            background: #47b66b20;
+            border: 1px solid #65d98555;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .arena {
+            position: relative;
+            height: 265px;
+            margin: 1.25rem 0;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, transparent calc(50% - 1px), #ffe28a35 50%, transparent calc(50% + 1px)),
+                linear-gradient(0deg, #7a613a 0 14%, #a47d49 14% 15%, #31573e 15% 100%);
+            border: 1px solid #ffe28a44;
+            border-radius: 12px;
+        }
+        .arena::before {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 110px;
+            height: 110px;
+            content: "";
+            border: 1px solid #ffe28a45;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .arena::after {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 1px;
+            content: "";
+            background: #ffe28a45;
+        }
+        .player-shape {
+            position: absolute;
+            z-index: 1;
+            width: 70px;
+            height: 90px;
+            display: grid;
+            place-items: center;
+            color: #fff8e8;
+            border: 2px solid #fff6;
+            border-radius: 35px 35px 16px 16px;
+            box-shadow: 0 10px 24px #0005;
+            font-size: 0.68rem;
+            font-weight: 900;
+            text-align: center;
+        }
+        .player-shape::before {
+            position: absolute;
+            top: -25px;
+            width: 37px;
+            height: 37px;
+            content: "";
+            background: #a56a45;
+            border: 2px solid #ffe4c5;
+            border-radius: 50%;
+        }
+        .player-shape.tower-one {
+            top: 78px;
+            left: 22%;
+            background: url("sprites/kobe_bryant/kobe_bryant_lv1.png") center / contain no-repeat;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            font-size: 0;
+        }
+        .player-shape.tower-two {
+            right: 20%;
+            bottom: 38px;
+            background: url("sprites/stephen_curry/stephen_curry_lv1.png") center / contain no-repeat;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            font-size: 0;
+        }
+        .player-shape.enemy-shape {
+            top: 35%;
+            left: 51%;
+            width: 55px;
+            height: 67px;
+            background: url("sprites/lebron/cavs_lebron.png") center / contain no-repeat;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            font-size: 0;
+            transform: rotate(8deg);
+        }
+        .player-shape.tower-one::before,
+        .player-shape.tower-two::before,
+        .player-shape.enemy-shape::before { display: none; }
+        .ball {
+            position: absolute;
+            z-index: 2;
+            top: 43%;
+            left: 42%;
+            width: 17px;
+            height: 17px;
+            background: #e78328;
+            border: 1px solid #572b0f;
+            border-radius: 50%;
+            box-shadow: 0 0 14px #ffd17a99;
+        }
+        .arena-caption {
+            position: absolute;
+            right: 0.75rem;
+            bottom: 0.6rem;
+            z-index: 2;
+            color: #fff9;
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .card-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+        .stat { padding: 0.7rem 0.5rem; background: #101a3080; border: 1px solid #ffffff14; border-radius: 9px; text-align: center; }
+        .stat strong { display: block; color: #ffe28a; font-size: 1.15rem; }
+        .stat span { color: #b7c1d2; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+        .features {
+            padding: 4.5rem 1rem 5rem;
+            background: linear-gradient(180deg, #121e35, #0d1628);
+            border-top: 1px solid #ffffff12;
+        }
+        .feature-wrap { width: min(1120px, 100%); margin: 0 auto; }
+        .section-heading { margin: 0 0 2rem; text-align: center; }
+        .section-heading h2 { margin: 0.65rem 0; font-size: clamp(1.8rem, 4vw, 2.5rem); }
+        .section-heading p { margin: 0; color: #aeb9ca; }
+        .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .feature {
+            min-height: 170px;
+            padding: 1.35rem;
+            background: linear-gradient(145deg, #1d2b45, #17243b);
+            border: 1px solid #ffffff1a;
+            border-radius: 14px;
+        }
+        .feature-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            color: #ffe28a;
+            background: #ffe28a16;
+            border: 1px solid #ffe28a38;
+            border-radius: 12px;
+            font-size: 1.2rem;
+        }
+        .feature h3 { margin: 1rem 0 0.45rem; font-size: 1rem; }
+        .feature p { margin: 0; color: #aeb9ca; font-size: 0.88rem; line-height: 1.6; }
+        footer {
+            min-height: 72px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7f8ba0;
+            background: #0d1628;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        @media (max-width: 820px) {
+            .hero { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 0; }
+            .hero-copy { text-align: center; }
+            .hero-copy > p { margin-right: auto; margin-left: auto; }
+            .hero-actions { justify-content: center; }
+            .court-card { width: min(500px, 100%); margin: 0 auto; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .feature { min-height: 0; }
+        }
+        @media (max-width: 520px) {
+            .topbar { height: 64px; }
+            .nav-links { gap: 0.8rem; }
+            .nav-links > a:not(.nav-play) { display: none; }
+            .hero { min-height: 0; padding: 3.5rem 0; }
+            h1 { font-size: clamp(3rem, 15vw, 4.5rem); }
+            .court-card { min-height: 390px; padding: 0.85rem; }
+            .arena { height: 235px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="./" aria-label="Kingdom Defense home">
+            <span class="brand-mark" aria-hidden="true">K</span>
+            <span>Kingdom Defense</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="#how-to-play">How to play</a>
+            <a href="#features">The lineup</a>
+            <a class="nav-play" href="game.html">Play now <span aria-hidden="true">→</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <span class="eyebrow">The court is under attack</span>
+                <h1 id="hero-title">DEFEND THE <span>LEGACY.</span></h1>
+                <p>LeBron is on the drive to the trophy room. Draft an all-star lineup, build your defenses, and see how many waves your squad can stop.</p>
+                <div class="hero-actions">
+                    <a class="play-button" href="game.html">⚡ Start defending <span aria-hidden="true">→</span></a>
+                    <a class="how-to-play" href="#how-to-play">Learn the basics ↓</a>
+                </div>
+            </div>
+
+            <div class="court-card" aria-label="Preview of the basketball tower defense game">
+                <div class="card-header">
+                    <strong>Game preview</strong>
+                    <span class="live-chip">Endless waves</span>
+                </div>
+                <div class="arena" aria-hidden="true">
+                    <div class="player-shape tower-one">KOBE</div>
+                    <div class="player-shape tower-two">CURRY</div>
+                    <div class="player-shape enemy-shape">LBJ</div>
+                    <div class="ball"></div>
+                    <span class="arena-caption">Protect the trophy room</span>
+                </div>
+                <div class="card-stats">
+                    <div class="stat"><strong>10</strong><span>All-star towers</span></div>
+                    <div class="stat"><strong>∞</strong><span>Waves to defend</span></div>
+                    <div class="stat"><strong>3</strong><span>Lives to spare</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="feature-wrap">
+                <div class="section-heading">
+                    <span class="eyebrow">Build your lineup</span>
+                    <h2>Every legend has a role.</h2>
+                    <p>Mix powerful scorers, splash damage, and all-star support.</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature">
+                        <span class="feature-icon" aria-hidden="true">🏀</span>
+                        <h3>Draft your defenders</h3>
+                        <p>Place ten NBA legends along the route. Each one brings a distinct range, attack, or team bonus.</p>
+                    </article>
+                    <article class="feature" id="how-to-play">
+                        <span class="feature-icon" aria-hidden="true">↗</span>
+                        <h3>Upgrade your strategy</h3>
+                        <p>Earn cash from every stop, strengthen towers up to tier three, or sell and rebuild your lineup.</p>
+                    </article>
+                    <article class="feature">
+                        <span class="feature-icon" aria-hidden="true">∞</span>
+                        <h3>Survive the next wave</h3>
+                        <p>Enemies grow tougher as the waves climb. Preview the challengers, pause to plan, and protect all three lives.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>Built for basketball fans. Defend the court, one wave at a time.</footer>
+</body>
+</html>
