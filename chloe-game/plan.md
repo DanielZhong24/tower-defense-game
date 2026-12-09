@@ -64,13 +64,14 @@ Describe the primary player flow from opening the game to viewing a score.
 
 - **Player protects:** [Their castle]
 - **Map layout:** [It's in one big field and the path will be preset with turns]
-- **Loss condition:** [When the player's castle gets destroyed]
+- **Loss condition:** [The keep starts with 100 health and loses 2 for each enemy that reaches the goal; the game ends at 0 health.]
 - **Pause/restart behavior:** [When the player pauses the game, the enemies and towers freeze, including attacks. When the player restarts, they have a option to restart the entire game or just that wave.]
 
 ### Resources and economy
 
 - **Starting resources:** [200 Rubies]
-- **How resources are earned:** [By defeating enemies and making them drop Rubies]
+- **How resources are earned:** [Defeating a Skeleton awards 5 Rubies.]
+- **Tower purchases:** [Placing an Archer Tower deducts 100 Rubies; placement is blocked when the player cannot afford it.]
 - **Tower costs:** [Cheapest: 100| Most Expensive: 450]
 - **Upgrade costs:** [First Upgrade: 25 Rubies] [Second Upgrade: 50 Rubies] [Third Upgrade: 100 Rubies] [Fourth Upgrade: 150 Rubies] [Fifth and Final Upgrade: 250 Rubies]
 - **Sell/refund rules:** [Selling gives you 50% or 75% of the amount you spent to buy the tower back depending on the tower type]
@@ -81,19 +82,19 @@ Describe the primary player flow from opening the game to viewing a score.
 | --- | ---: | --- | ---: | ---: | ---: | --- |
 | [Archer Tower] | [100 Rubies] | [Single Target Attack] | [150 pixels] | [15(0 upg)] | [1/sec] | [Your average attack tower(none)] |
 | [Crossbow Tower] | [160 Rubies] | [Single Target Attack] | [125 pixels] | [8(no upg)] | [4/sec] | [It fires rapidly so the damage adds up quick.] |
-| [Sniper Tower] | [250 Rubies] | [Single Target Attack] | [300 pixels] | [100(no upg)] | [1/2sec] | [Long range and can one-shot lower enemies] |
+| [Sniper Tower] | [250 Rubies] | [Single Target Attack] | [500 pixels] | [100(no upg)] | [1/2sec] | [Long range and can one-shot lower enemies] |
 | [Poison Tower] | [220 Rubies] | [Multiple Target Attack] | [140 pixels] | [8(no upg)] | [1/sec] | [Deals damage overtime as the effects last on all enemies that pass by it] |
-| [Ice Tower] | [200 Rubies] | [Multiple Target Attack] | [135 pixels] | [5(no upg)] | [1/sec] | [Reduces enemy movement speed by 40% for 3 seconds] |
-| [Bomb Tower] | [300 Rubies] | [Area Target Attack] | [170 pixels] | [45(no upg)] | [1/5sec] | [Explodes on impact and it damages all enemies within it's range] |
+| [Ice Tower] | [250 Rubies] | [Multiple Target Attack] | [135 pixels] | [5(no upg)] | [1/sec] | [Reduces enemy movement speed by 40% for 3 seconds] |
+| [Bomb Tower] | [350 Rubies] | [Area Target Attack] | [170 pixels] | [45(no upg)] | [1/5sec] | [Explodes on impact and it damages all enemies within it's range] |
 | [Lightning Tower] | [400 Rubies] | [Multiple Target Attack] | [180 pixels] | [35(no upg)] | [4/sec] | [It hits up to 4 enemies one after the other] |
-| [Support Tower] | [350 Rubies] | [Area Target Support] | [130 pixels] | [0(no upg)] | [0/sec] | [It increases the nearby towers' fire rate and damage by 20%] |
-| [Flame Tower] | [450 Rubies] | [Single Target Attack] | [125 pixels] | [20(no upg)] | [2/sec] | [Burns enemies over time and effect does not go out] |
+| [Support Tower] | [375 Rubies] | [Area Target Support] | [130 pixels] | [0(no upg)] | [0/sec] | [It increases the nearby towers' fire rate and damage by 20%] |
+| [Flame Tower] | [500 Rubies] | [Single Target Attack] | [125 pixels] | [20(no upg)] | [2/sec] | [Burns enemies over time and effect does not go out] |
 
 ### Enemies
 
 | Enemy | First wave | Health | Speed | Reward | Special behavior |
 | --- | ---: | ---: | ---: | ---: | --- |
-| [Skeleton] | [ ] | [50] | [50p/Sec] | [10 Rubies] | [Your average enemy(None)] |
+| [Skeleton] | [ ] | [30 base, +15 every 5 waves] | [50p/Sec] | [5 Rubies] | [Your average enemy(None)] |
 | [Goblin] | [ ] | [30] | [90p/Sec] | [12 Rubies] | [Very Fast] |
 | [Armored Knights] | [ ] | [180] | [35p/Sec] | [25 Rubies] | [Blocks 25% of damage] |
 | [Troll] | [ ] | [250] | [25p/Sec] | [35 Rubies] | [Slower than most] |
@@ -105,18 +106,19 @@ Describe the primary player flow from opening the game to viewing a score.
 
 Explain how waves are generated and how difficulty scales indefinitely.
 
-- **Enemies per wave:** [Starts at 10 enemies but adds 5 every wave (max at 100)]
-- **Health scaling:** [Full Player Health: 100]
+- **Enemies per wave:** [Cycles through 5, 8, 11, 14, and 17 enemies every 5 waves.]
+- **Skeleton health:** [Starts at 30 and increases by 15 every 5-wave block.]
+- **Keep health:** [Starts at 100; each enemy that reaches the goal deals 2 damage.]
 - **Speed scaling:** [Depending on the type of enemies, speed may vary]
 - **New enemy types:** [A new enemy type appears every 3 waves]
 - **Boss or milestone behavior:** [Every 50 waves the player gets free 1,000 Rubies]
-- **Difficulty safeguards:** [Limited max at 100 enemies per wave and through upgs]
+- **Difficulty safeguards:** [Enemy counts reset every 5 waves; each wave has at most 17 Skeletons.]
 
 Example:
 
 ```text
-health = baseHealth * (1 + waveNumber * 0.12)
-enemyCount = baseCount + floor(waveNumber * 0.8)
+health = 30 + floor((waveNumber - 1) / 5) * 15
+enemyCount = 5 + ((waveNumber - 1) % 5) * 3
 ```
 
 4. Scoring system
@@ -270,12 +272,12 @@ Manual tests
 - [ ] A tower can be placed only in valid locations.
 - [ ] Towers attack valid targets.
 - [ ] Enemies follow the path and reach the base correctly.
-- [ ] Resources, upgrades, and selling behave as designed.
-- [ ] Waves continue past the initial waves.
+- [ ] Start with 200 Rubies, spend 100 to place an Archer, earn 5 per defeated Skeleton, and block purchases the player cannot afford.
+- [ ] Waves repeat the 5, 8, 11, 14, 17 enemy-count cycle and increase Skeleton health by 15 every five waves.
 - [ ] Difficulty increases without breaking the game.
 - [ ] Boss enemies appear every 10 waves.
 - [ ] Poison, slowing, and double-damage towers work correctly.
-- [ ] The loss/game-over state appears correctly.
+- [ ] Each enemy reaching the goal removes 2 keep health, and game over occurs at 0 health.
 - [ ] The score matches the documented formula.
 - [ ] A valid score appears on the leaderboard.
 - [ ] Invalid score input is rejected.
@@ -283,12 +285,12 @@ Manual tests
 - [ ] Rubies are awarded correctly.
 - [ ] The game works after deployment.
 Automated tests
-- [ ] Wave generation test: Check that enemies spawn correctly and become stronger as waves increase.
+- [ ] Wave generation test: Check that enemy counts reset every five waves and Skeleton health increases by 15 per block.
 - [ ] Scoring formula test: Check that enemies defeated, waves reached, remaining health, and resources calculate the correct final score.
-- [ ] Tower targeting test: Check that towers attack enemies within their range and apply the correct damage.
+- [ ] Archer targeting test: Check that the Archer attacks the furthest enemy within 150 pixels, deals 15 damage once per second, and defeats first-block 30-health Skeletons in two hits.
 - [ ] Score API validation test: Check that invalid names, negative scores, and missing information are rejected.
 - [ ] Boss wave test: Check that a boss appears every 10 waves.
-- [ ] Resource test: Check that purchasing, upgrading, and selling towers correctly changes the player's resources.
+- [ ] Resource test: Check the starting balance, Archer purchase cost, 5-Ruby Skeleton reward, insufficient-funds behavior, and game reset.
 9. Risks and decisions
 Risk or decision	Impact	Mitigation or chosen approach
 Too many enemies on screen	Game may lag or become slow.	Limit the number of active enemies and optimize enemy movement.

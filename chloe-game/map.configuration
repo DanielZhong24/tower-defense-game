@@ -1,7 +1,7 @@
-Width=1728
-Height=972
+Width=1920
+Height=1080
 
-tile_size=108
+tile_size=120
 
 // roads=1, tiles we can place stuff=2, starting point=3, ending point=4, grass=0
 
