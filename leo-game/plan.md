@@ -59,6 +59,7 @@ Tower slots will also vary.
 
 - **Starting resources:** 3 scrap metal, 1 energy core, and 1 engine. (these may vary)
 - **How resources are earned:** Defeating enemies
+- **Tokens:** Before waves 5, 10, 15, etc., a notification announces the trader at the base. Click the base to open the trader and exchange 1 scrap for 1 token, 1 energy core for 3 tokens, or 1 engine for 5 tokens.
 - **Tower costs:** All tower costs vary
 - **Upgrade costs:** All upgrade costs vary
 - **Sell/refund rules:** May vary
@@ -77,6 +78,8 @@ Tower slots will also vary.
 | --- | ---: | ---: | ---: | ---: | --- |
 | [Normie] | [1] | [May vary] | [2 pps] | [May vary] | [N/A ] |
 | [Heavy] | [3] | [May vary] | [1 pps] | [May vary] | [Can protect weaker enemies.] |
+| [Weak Cavalry] | [5] | [6 HP] | [88 px/s] | [Same as other enemies] | [Fast-moving but fragile; 1-tile sprite; every fifth spawn from wave 5 except Strong Cavalry spawns.] |
+| [Strong Cavalry] | [10] | [30 HP] | [70 px/s] | [Same as other enemies] | [Tougher cavalry; 1-tile sprite; replaces every tenth spawn from wave 10.] |
 
 ### Infinite-wave difficulty
 
@@ -85,8 +88,8 @@ Explain how waves are generated and how difficulty scales indefinitely.
 - **Enemies per wave:** Start at 3, add 2 each time unless it's a boss fight (Max: 500)
 - **Health scaling:** Every 5 waves, gain 2 hp
 - **Speed scaling:** Same as hp
-- **New enemy types:** 2 new enemies every 20 waves
-- **Boss or milestone behavior:** every 10 waves
+- **New enemy types:** 2 new enemies every 10 waves
+- **Boss or milestone behavior:** A trader offers resource-to-token exchanges before every fifth wave (5, 10, 15, etc.). Bosses are W.I.P.
 - **Difficulty safeguards:** Difficutlty buttons
 
 Example:
