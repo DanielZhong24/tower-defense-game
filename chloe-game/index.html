@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cursed Kingdom — Tower Defense</title>
+    <link rel="stylesheet" href="./map.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section id="home-screen" class="home-screen" aria-labelledby="home-title">
+        <div class="home-copy">
+          <p class="home-eyebrow"><span aria-hidden="true">✦</span> A kingdom on the brink</p>
+          <h1 id="home-title">Cursed <span>Kingdom</span></h1>
+          <p class="home-description">
+            Darkness gathers beyond the walls. Build your defenses, rally your
+            archers, and protect the last light of the realm.
+          </p>
+          <button id="play-game" class="play-button" type="button">
+            <span>Enter the kingdom</span>
+            <span class="play-arrow" aria-hidden="true">↗</span>
+          </button>
+          <p class="home-note"><span aria-hidden="true">⌖</span> Your keep is counting on you</p>
+
+          <div class="home-features" aria-label="Game features">
+            <div class="home-feature">
+              <span class="feature-mark" aria-hidden="true">I</span>
+              <span><strong>Endless waves</strong><small>How long can you hold?</small></span>
+            </div>
+            <div class="home-feature">
+              <span class="feature-mark" aria-hidden="true">II</span>
+              <span><strong>Build to survive</strong><small>Place towers. Protect your keep.</small></span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="home-art" aria-label="An Archer Tower stands ready to defend the kingdom">
+          <div class="art-orbit art-orbit-outer"></div>
+          <div class="art-orbit art-orbit-inner"></div>
+          <div class="art-star art-star-one" aria-hidden="true">✦</div>
+          <div class="art-star art-star-two" aria-hidden="true">✧</div>
+          <div class="art-caption art-caption-top">
+            <span class="caption-dot" aria-hidden="true"></span>
+            <span>THE NORTHERN FRONTIER</span>
+          </div>
+          <div class="art-tower">
+            <img src="./sprites/ArcherTower.png" alt="" width="100" height="100" />
+          </div>
+          <div class="art-enemy">
+            <img src="./sprites/SkeletonEnemy.png" alt="" width="100" height="100" />
+          </div>
+          <div class="art-caption art-caption-bottom">
+            <span class="keep-icon" aria-hidden="true">♜</span>
+            <span><strong>THE KEEP</strong><small>STILL STANDS</small></span>
+            <span class="keep-health"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <figcaption class="art-wave">WAVE <strong>01</strong><span>INCOMING</span></figcaption>
+        </figure>
+      </section>
+
+      <section id="slot-screen" class="slot-screen" aria-labelledby="slot-title" hidden>
+        <div class="slot-heading">
+          <button id="back-to-home" class="home-return" type="button">
+            <span aria-hidden="true">←</span> Back to title
+          </button>
+          <p class="home-eyebrow"><span aria-hidden="true">✦</span> Your kingdom remembers</p>
+          <h1 id="slot-title" tabindex="-1">Choose a save slot</h1>
+          <p>Continue a defense or begin a new kingdom. Your progress saves automatically.</p>
+        </div>
+        <div id="save-slots" class="save-slots" aria-label="Game save slots"></div>
+        <p id="slot-feedback" class="slot-feedback" role="status" aria-live="polite">
+          Each slot holds its own kingdom.
+        </p>
+      </section>
+
+      <section id="map-select-screen" class="map-select-screen" aria-labelledby="map-select-title" hidden>
+        <div class="map-select-heading">
+          <button id="back-to-slots" class="home-return" type="button">
+            <span aria-hidden="true">←</span> Back to save slots
+          </button>
+          <p class="home-eyebrow"><span aria-hidden="true">✦</span> Choose your challenge</p>
+          <h1 id="map-select-title" tabindex="-1">Choose your battlefield</h1>
+          <p>Each map has its own terrain and difficulty. Higher crown ranks bring tougher waves.</p>
+        </div>
+        <div id="map-options" class="map-options" aria-label="Available maps"></div>
+        <p id="map-select-feedback" class="slot-feedback" role="status" aria-live="polite"></p>
+      </section>
+
+      <div id="game-screen" class="game-screen" hidden>
+        <header class="page-header">
+          <div class="header-copy">
+            <p class="eyebrow"><span aria-hidden="true">✦</span> The realm is under siege</p>
+            <h1>Cursed <span>Kingdom</span></h1>
+            <p>Raise your defenses. Hold the road. Protect the realm.</p>
+            <p id="save-status" class="save-status" role="status">Progress saves automatically.</p>
+          </div>
+          <div class="header-actions">
+            <button id="return-home" class="home-return" type="button">
+              <span aria-hidden="true">⌂</span> Home
+            </button>
+            <div class="header-sigil" aria-hidden="true"><span>✦</span></div>
+          </div>
+        </header>
+
+        <div id="game-layout" class="game-layout">
+          <section class="map-panel" aria-label="Map">
+            <div class="map-heading">
+              <div>
+                <p class="section-kicker">Battlefield</p>
+                <h2 id="map-heading-title">Road to the Keep</h2>
+              </div>
+              <p id="map-status" class="map-status" role="status">Loading map…</p>
+            </div>
+            <div class="wave-controls">
+              <div class="wave-summary" aria-label="Wave information">
+                <div class="wave-metric">
+                  <span>Wave</span>
+                  <strong id="wave-number">1</strong>
+                </div>
+                <div class="wave-metric">
+                  <span>Enemies spawned</span>
+                  <strong id="enemies-spawned">0 / 5</strong>
+                </div>
+                <div class="wave-metric">
+                  <span>On path</span>
+                  <strong id="enemies-on-path">0</strong>
+                </div>
+                <div class="wave-metric">
+                  <span>Keep health</span>
+                  <strong id="keep-health">100 / 100</strong>
+                </div>
+                <div class="wave-metric">
+                  <span>Rubies</span>
+                  <strong id="ruby-count">200</strong>
+                </div>
+                <p id="wave-status" class="wave-status" role="status">Ready for wave 1.</p>
+              </div>
+              <div class="wave-actions">
+                <button id="start-wave" class="wave-start" type="button">Start Wave 1</button>
+                <button id="pause-game" class="wave-secondary" type="button" disabled>Pause</button>
+                <div class="start-over">
+                  <button
+                    id="toggle-start-over"
+                    class="wave-secondary"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="start-over-options"
+                  >
+                    Start Over
+                  </button>
+                  <div
+                    id="start-over-options"
+                    class="start-over-options"
+                    role="group"
+                    aria-label="Start over options"
+                    hidden
+                  >
+                    <button id="restart-wave" type="button" disabled>Restart Wave</button>
+                    <button id="restart-game" type="button">Restart Entire Game</button>
+                    <button id="cancel-start-over" type="button">Cancel</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="map" class="map-grid" role="grid" aria-label="Tower defense map"></div>
+          </section>
+          <aside
+            id="tower-panel"
+            class="tower-panel"
+            aria-label="Tower manager"
+            aria-live="polite"
+            hidden
+          ></aside>
+        </div>
+
+        <section class="terrain-guide" aria-labelledby="terrain-guide-title">
+          <h2 id="terrain-guide-title">Terrain guide</h2>
+          <ul class="legend" aria-label="Map tile legend">
+            <li><span class="legend-swatch grass"></span>Grassland</li>
+            <li><span class="legend-swatch road"></span>Enemy road</li>
+            <li><span class="legend-swatch buildable"></span>Buildable</li>
+            <li><span class="legend-swatch start"></span>Enemy gate</li>
+            <li><span class="legend-swatch end"></span>Your keep</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <script type="module">
+      import { loadMapConfiguration, renderMap } from "./mapLoader.js";
+      import { createTowerManager } from "./towerManager.js";
+      import { createEnemyManager, findEnemyPath } from "./enemyManager.js";
+      import { createMapCatalog } from "./mapCatalog.js";
+
+      const homeScreen = document.querySelector("#home-screen");
+      const slotScreen = document.querySelector("#slot-screen");
+      const mapSelectScreen = document.querySelector("#map-select-screen");
+      const gameScreen = document.querySelector("#game-screen");
+      const pauseButton = document.querySelector("#pause-game");
+      const slotList = document.querySelector("#save-slots");
+      const slotFeedback = document.querySelector("#slot-feedback");
+      const mapOptions = document.querySelector("#map-options");
+      const mapSelectFeedback = document.querySelector("#map-select-feedback");
+      const saveStatus = document.querySelector("#save-status");
+      const saveStorageKey = "cursed-kingdom-save-slots-v1";
+      const slotCount = 3;
+      let savedSlots = Array(slotCount).fill(null);
+      let activeSlotIndex = null;
+      let pendingSlotIndex = null;
+      let mapCatalog = [];
+      let currentMapId = null;
+      let resumeAfterHome = false;
+      let towerManager = null;
+      let enemyManager = null;
+      let gameReady = false;
+      let lastStorageError = null;
+      let savesMigrated = false;
+
+      function showStorageError(action, error) {
+        const detail = error instanceof Error ? error.message : String(error);
+        const message = `${action}: ${detail}`;
+        slotFeedback.textContent = message;
+        saveStatus.textContent = message;
+        if (lastStorageError !== message) {
+          console.error(message, error);
+          lastStorageError = message;
+        }
+      }
+
+      function isStoredSave(save) {
+        return Boolean(
+          save &&
+            typeof save === "object" &&
+            (save.version === 1 || save.version === 2) &&
+            typeof save.savedAt === "string" &&
+            Number.isFinite(Date.parse(save.savedAt)) &&
+            save.enemyState &&
+            typeof save.enemyState === "object" &&
+            Number.isSafeInteger(save.enemyState.nextWave) &&
+            Number.isSafeInteger(save.enemyState.keepHealth) &&
+            Array.isArray(save.enemyState.enemies) &&
+            save.towerState &&
+            typeof save.towerState === "object" &&
+            Number.isSafeInteger(save.towerState.rubies) &&
+            Array.isArray(save.towerState.towers) &&
+            (save.version === 1 || typeof save.mapId === "string"),
+        );
+      }
+
+      function readSavedSlots() {
+        let serialized;
+        try {
+          serialized = localStorage.getItem(saveStorageKey);
+        } catch (error) {
+          showStorageError("Unable to read saved games", error);
+          return;
+        }
+        if (serialized === null) return;
+
+        try {
+          const parsed = JSON.parse(serialized);
+          if (
+            !Array.isArray(parsed) ||
+            parsed.length !== slotCount ||
+            parsed.some((save) => save !== null && !isStoredSave(save))
+          ) {
+            throw new Error("The save data has an unsupported format.");
+          }
+          savedSlots = parsed.map((save) => {
+            if (save?.version === 1) {
+              savesMigrated = true;
+              return { ...save, version: 2, mapId: "legacy-road" };
+            }
+            return save;
+          });
+        } catch (error) {
+          showStorageError("Unable to load saved games", error);
+        }
+      }
+
+      function persistSavedSlots() {
+        try {
+          localStorage.setItem(saveStorageKey, JSON.stringify(savedSlots));
+          savesMigrated = false;
+          const recovered = lastStorageError !== null;
+          lastStorageError = null;
+          saveStatus.textContent = "Progress saves automatically.";
+          if (recovered) {
+            slotFeedback.textContent = "Saved games are available again.";
+          }
+          return true;
+        } catch (error) {
+          showStorageError("Unable to save game progress", error);
+          return false;
+        }
+      }
+
+      function saveActiveSlot() {
+        if (!gameReady || activeSlotIndex === null) return;
+        savedSlots[activeSlotIndex] = {
+          version: 2,
+          savedAt: new Date().toISOString(),
+          mapId: currentMapId,
+          enemyState: enemyManager.getState(),
+          towerState: towerManager.getState(),
+        };
+        persistSavedSlots();
+      }
+
+      function renderSlots() {
+        slotList.replaceChildren();
+        savedSlots.forEach((save, index) => {
+          const card = document.createElement("article");
+          card.className = "save-slot";
+          const header = document.createElement("div");
+          header.className = "save-slot-header";
+          const number = document.createElement("span");
+          number.className = "save-slot-number";
+          number.textContent = String(index + 1).padStart(2, "0");
+          const title = document.createElement("h2");
+          title.textContent = `Slot ${index + 1}`;
+          header.append(number, title);
+          card.append(header);
+
+          if (save) {
+            const wave = save.enemyState.currentWave?.number ??
+              (save.enemyState.isGameOver
+                ? save.enemyState.lastStartedWave
+                : save.enemyState.nextWave);
+            const details = document.createElement("p");
+            details.className = "save-slot-details";
+            details.textContent =
+              `${save.enemyState.isGameOver ? "Game over · " : ""}Wave ${wave} · ` +
+              `Keep ${save.enemyState.keepHealth} · ` +
+              `${save.towerState.rubies} Rubies`;
+            const savedMap = mapCatalog.find((candidate) => candidate.id === save.mapId);
+            const mapDetails = document.createElement("p");
+            mapDetails.className = "save-slot-map";
+            mapDetails.textContent = savedMap
+              ? `${savedMap.name} · ${savedMap.crowns} / 5 crowns`
+              : `Map: ${save.mapId ?? "Original Road"}`;
+            const savedAt = document.createElement("p");
+            savedAt.className = "save-slot-date";
+            savedAt.textContent = `Last saved ${new Date(save.savedAt).toLocaleString()}`;
+            card.append(details, mapDetails, savedAt);
+
+            const actions = document.createElement("div");
+            actions.className = "save-slot-actions";
+            const continueButton = document.createElement("button");
+            continueButton.className = "slot-primary";
+            continueButton.type = "button";
+            continueButton.dataset.action = "continue";
+            continueButton.dataset.slot = String(index);
+            continueButton.textContent = "Continue";
+            continueButton.setAttribute("aria-label", `Continue save in Slot ${index + 1}`);
+            continueButton.disabled = !gameReady;
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "slot-delete";
+            deleteButton.type = "button";
+            deleteButton.dataset.action = "delete";
+            deleteButton.dataset.slot = String(index);
+            deleteButton.textContent = "Delete";
+            deleteButton.setAttribute("aria-label", `Delete save in Slot ${index + 1}`);
+            actions.append(continueButton, deleteButton);
+            card.append(actions);
+          } else {
+            const empty = document.createElement("p");
+            empty.className = "save-slot-empty";
+            empty.textContent = "An open place for a new kingdom.";
+            const newGameButton = document.createElement("button");
+            newGameButton.className = "slot-primary";
+            newGameButton.type = "button";
+            newGameButton.dataset.action = "new";
+            newGameButton.dataset.slot = String(index);
+            newGameButton.textContent = "Start a new game";
+            newGameButton.setAttribute(
+              "aria-label",
+              `Start a new game in Slot ${index + 1}`,
+            );
+            newGameButton.disabled = !gameReady;
+            card.append(empty, newGameButton);
+          }
+          slotList.append(card);
+        });
+      }
+
+      function createCrownRating(crowns) {
+        const rating = document.createElement("span");
+        rating.className = "map-crown-rating";
+        rating.setAttribute("aria-label", `${crowns} out of 5 crowns`);
+        for (let index = 0; index < 5; index += 1) {
+          const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          icon.setAttribute("viewBox", "0 0 24 20");
+          icon.setAttribute("aria-hidden", "true");
+          icon.classList.add("crown-icon");
+          if (index < crowns) icon.classList.add("is-filled");
+          const shape = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          shape.setAttribute("d", "M2 5 7 9 12 2 17 9 22 5 19 18 5 18Z");
+          icon.append(shape);
+          rating.append(icon);
+        }
+        return rating;
+      }
+
+      function createMapPreview(mapData) {
+        const { rows } = mapData.configuration;
+        const { colors } = mapData.configuration;
+        const route = findEnemyPath(mapData.configuration);
+        const columns = rows[0].length;
+        const preview = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        preview.classList.add("map-preview");
+        preview.setAttribute("viewBox", `0 0 ${columns} ${rows.length}`);
+        preview.setAttribute("preserveAspectRatio", "none");
+        preview.setAttribute("aria-hidden", "true");
+
+        const background = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        background.setAttribute("width", String(columns));
+        background.setAttribute("height", String(rows.length));
+        background.setAttribute("fill", colors.grass);
+        preview.append(background);
+
+        const routeLine = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        const routePoints = route.map(({ row, column }) => `${column + 0.5},${row + 0.5}`);
+        routeLine.setAttribute("d", `M ${routePoints.join(" L ")}`);
+        routeLine.setAttribute("fill", "none");
+        routeLine.setAttribute("stroke", colors.road);
+        routeLine.setAttribute("stroke-width", "0.24");
+        routeLine.setAttribute("stroke-linecap", "round");
+        routeLine.setAttribute("stroke-linejoin", "round");
+        preview.append(routeLine);
+
+        for (const [point, color] of [
+          [route[0], colors.start],
+          [route[route.length - 1], colors.end],
+        ]) {
+          const marker = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          marker.setAttribute("cx", String(point.column + 0.5));
+          marker.setAttribute("cy", String(point.row + 0.5));
+          marker.setAttribute("r", "0.34");
+          marker.setAttribute("fill", color);
+          preview.append(marker);
+        }
+        return preview;
+      }
+
+      function renderMapChoices() {
+        mapOptions.replaceChildren();
+        for (let crowns = 1; crowns <= 5; crowns += 1) {
+          const maps = mapCatalog.filter(
+            (mapData) => mapData.crowns === crowns && !mapData.legacy,
+          );
+          const group = document.createElement("section");
+          group.className = "map-difficulty-group";
+          const heading = document.createElement("div");
+          heading.className = "map-difficulty-heading";
+          const title = document.createElement("h2");
+          title.textContent = `${crowns} Crown${crowns === 1 ? "" : "s"}`;
+          const subtitle = document.createElement("p");
+          subtitle.textContent = [
+            "Easy · shorter, simpler routes",
+            "A few more turns to defend",
+            "Longer routes and tougher waves",
+            "Demanding layouts with harder waves",
+            "Hardest · long routes and strongest waves",
+          ][crowns - 1];
+          heading.append(createCrownRating(crowns), title, subtitle);
+          group.append(heading);
+
+          const cards = document.createElement("div");
+          cards.className = "map-choice-grid";
+          for (const mapData of maps) {
+            const card = document.createElement("article");
+            card.className = "map-choice";
+            const cardHeading = document.createElement("div");
+            cardHeading.className = "map-choice-header";
+            const mapName = document.createElement("h3");
+            mapName.textContent = mapData.name;
+            cardHeading.append(mapName, createCrownRating(crowns));
+            const description = document.createElement("p");
+            description.textContent = mapData.description;
+            const stats = document.createElement("p");
+            stats.className = "map-choice-stats";
+            const routeLength = findEnemyPath(mapData.configuration).length - 1;
+            stats.textContent =
+              `${routeLength} road tiles · ${mapData.configuration.rows[0].length} × ` +
+              `${mapData.configuration.rows.length} grid`;
+            const select = document.createElement("button");
+            select.className = "slot-primary";
+            select.type = "button";
+            select.dataset.map = mapData.id;
+            select.textContent = `Choose for Slot ${pendingSlotIndex + 1}`;
+            card.append(cardHeading, createMapPreview(mapData), description, stats, select);
+            cards.append(card);
+          }
+          group.append(cards);
+          mapOptions.append(group);
+        }
+      }
+
+      function configureGameMap(mapId) {
+        const selectedMap = mapCatalog.find((mapData) => mapData.id === mapId);
+        if (!selectedMap) {
+          throw new Error("The selected battlefield is not available.");
+        }
+        if (currentMapId === mapId) return selectedMap;
+
+        enemyManager.restartGame();
+        renderMap(selectedMap.configuration, document.querySelector("#map"));
+        towerManager.setConfiguration(selectedMap.configuration);
+        enemyManager.setConfiguration(selectedMap.configuration);
+        currentMapId = mapId;
+        document.querySelector("#map-heading-title").textContent = selectedMap.name;
+        document.querySelector("#map-status").textContent =
+          `${selectedMap.crowns} / 5 crowns · ` +
+          `${selectedMap.configuration.rows[0].length} columns × ` +
+          `${selectedMap.configuration.rows.length} rows · ` +
+          `${selectedMap.configuration.tileSize}px per tile`;
+        return selectedMap;
+      }
+
+      function openMapSelection(index) {
+        pendingSlotIndex = index;
+        homeScreen.hidden = true;
+        slotScreen.hidden = true;
+        mapSelectScreen.hidden = false;
+        mapSelectFeedback.textContent = `Choose a map for save slot ${index + 1}.`;
+        renderMapChoices();
+        document.querySelector("#map-select-title").focus();
+      }
+
+      function showGameScreen() {
+        homeScreen.hidden = true;
+        slotScreen.hidden = true;
+        mapSelectScreen.hidden = true;
+        gameScreen.hidden = false;
+        const gameTitle = gameScreen.querySelector(".page-header h1");
+        gameTitle.tabIndex = -1;
+        gameTitle.focus();
+      }
+
+      function openSlotScreen() {
+        saveActiveSlot();
+        homeScreen.hidden = true;
+        mapSelectScreen.hidden = true;
+        gameScreen.hidden = true;
+        slotScreen.hidden = false;
+        renderSlots();
+        document.querySelector("#slot-title").focus();
+      }
+
+      function startNewGame(index, mapId) {
+        if (activeSlotIndex !== index) saveActiveSlot();
+        if (currentMapId === mapId) {
+          enemyManager.restartGame();
+        } else {
+          configureGameMap(mapId);
+        }
+        activeSlotIndex = index;
+        resumeAfterHome = false;
+        pendingSlotIndex = null;
+        showGameScreen();
+        saveActiveSlot();
+      }
+
+      function continueSavedGame(index) {
+        const save = savedSlots[index];
+        const mapId = save.mapId ?? "legacy-road";
+        const sameGame = activeSlotIndex === index && currentMapId === mapId;
+        if (!sameGame) saveActiveSlot();
+        if (sameGame) {
+          activeSlotIndex = index;
+          showGameScreen();
+          if (resumeAfterHome && !pauseButton.disabled) {
+            pauseButton.click();
+          }
+          resumeAfterHome = false;
+        } else {
+          try {
+            configureGameMap(mapId);
+            activeSlotIndex = index;
+            showGameScreen();
+            towerManager.restore(save.towerState);
+            enemyManager.restore(save.enemyState);
+            resumeAfterHome = false;
+          } catch (error) {
+            activeSlotIndex = null;
+            gameScreen.hidden = true;
+            slotScreen.hidden = false;
+            mapSelectScreen.hidden = true;
+            renderSlots();
+            showStorageError("Unable to load this save", error);
+            return;
+          }
+        }
+        saveActiveSlot();
+      }
+
+      readSavedSlots();
+      if (savesMigrated) persistSavedSlots();
+      renderSlots();
+
+      document.querySelector("#play-game").addEventListener("click", () => {
+        openSlotScreen();
+      });
+      document.querySelector("#return-home").addEventListener("click", () => {
+        resumeAfterHome = !pauseButton.disabled && pauseButton.textContent.trim() === "Pause";
+        if (resumeAfterHome) {
+          pauseButton.click();
+        }
+        saveActiveSlot();
+        gameScreen.hidden = true;
+        homeScreen.hidden = false;
+        document.querySelector("#play-game").focus();
+      });
+      document.querySelector("#back-to-home").addEventListener("click", () => {
+        slotScreen.hidden = true;
+        homeScreen.hidden = false;
+        document.querySelector("#play-game").focus();
+      });
+      document.querySelector("#back-to-slots").addEventListener("click", () => {
+        pendingSlotIndex = null;
+        mapSelectScreen.hidden = true;
+        slotScreen.hidden = false;
+        renderSlots();
+        document.querySelector("#slot-title").focus();
+      });
+      mapOptions.addEventListener("click", (event) => {
+        const button = event.target.closest?.("button[data-map]");
+        if (!button || !mapOptions.contains(button) || pendingSlotIndex === null) return;
+        try {
+          startNewGame(pendingSlotIndex, button.dataset.map);
+        } catch (error) {
+          mapSelectFeedback.textContent = `Unable to start this map: ${error.message}`;
+          console.error("New game could not start:", error);
+        }
+      });
+      slotList.addEventListener("click", (event) => {
+        const button = event.target.closest?.("button[data-action]");
+        if (!button || !slotList.contains(button)) return;
+        const index = Number(button.dataset.slot);
+        if (!Number.isInteger(index) || index < 0 || index >= slotCount) return;
+
+        if (button.dataset.action === "delete") {
+          if (activeSlotIndex === index) {
+            activeSlotIndex = null;
+            resumeAfterHome = false;
+          }
+          savedSlots[index] = null;
+          const deleted = persistSavedSlots();
+          renderSlots();
+          if (deleted) {
+            slotFeedback.textContent = `Save slot ${index + 1} deleted.`;
+          }
+          return;
+        }
+
+        if (!gameReady) {
+          slotFeedback.textContent = "The battlefield is still loading. Please wait.";
+          return;
+        }
+        if (button.dataset.action === "new") {
+          openMapSelection(index);
+        } else if (button.dataset.action === "continue" && savedSlots[index]) {
+          continueSavedGame(index);
+        }
+      });
+      window.addEventListener("pagehide", saveActiveSlot);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") saveActiveSlot();
+      });
+      window.setInterval(saveActiveSlot, 1000);
+
+      const status = document.querySelector("#map-status");
+      const map = document.querySelector("#map");
+
+      try {
+        const configuration = await loadMapConfiguration("./map.configuration");
+        mapCatalog = createMapCatalog(configuration);
+        currentMapId = "legacy-road";
+        renderMap(configuration, map);
+        document.querySelector("#map-heading-title").textContent = "Original Road";
+        towerManager = createTowerManager({
+          map,
+          configuration,
+          layout: document.querySelector("#game-layout"),
+          panel: document.querySelector("#tower-panel"),
+          status,
+          rubiesDisplay: document.querySelector("#ruby-count"),
+        });
+        enemyManager = createEnemyManager({
+          map,
+          configuration,
+          status: document.querySelector("#wave-status"),
+          startButton: document.querySelector("#start-wave"),
+          pauseButton: document.querySelector("#pause-game"),
+          waveNumber: document.querySelector("#wave-number"),
+          enemiesSpawned: document.querySelector("#enemies-spawned"),
+          enemiesOnPath: document.querySelector("#enemies-on-path"),
+          keepHealthDisplay: document.querySelector("#keep-health"),
+          startOverButton: document.querySelector("#toggle-start-over"),
+          startOverOptions: document.querySelector("#start-over-options"),
+          restartWaveButton: document.querySelector("#restart-wave"),
+          restartGameButton: document.querySelector("#restart-game"),
+          cancelStartOverButton: document.querySelector("#cancel-start-over"),
+          resetTowers: towerManager.reset,
+          updateTowerAttacks: towerManager.updateAttacks,
+          awardRubies: towerManager.earnRubies,
+        });
+        status.textContent =
+          `${configuration.rows[0].length} columns × ${configuration.rows.length} rows · ` +
+          `${configuration.tileSize}px per tile`;
+        gameReady = true;
+        renderSlots();
+      } catch (error) {
+        status.textContent = `Unable to render map: ${error.message}`;
+        status.dataset.state = "error";
+        slotFeedback.textContent = `Unable to load the battlefield: ${error.message}`;
+        renderSlots();
+        console.error("Map loading failed:", error);
+      }
+    </script>
+  </body>
+</html>
