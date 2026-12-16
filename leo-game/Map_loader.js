@@ -115,7 +115,7 @@ export function parseMapConfiguration(configurationText) {
   };
 }
 
-export async function loadMapConfiguration(url = "./sprites/Map.configuration") {
+export async function loadMapConfiguration(url = "./map.configuration") {
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`Could not load map configuration (${response.status} ${response.statusText}).`);
@@ -155,12 +155,12 @@ export function renderMap(canvas, map, { theme = "configuration", occupiedBuildS
   );
   const tileColors = theme === "futuristic"
     ? {
-        0: "#081720",
-        1: "#103044",
-        2: "#102632",
+        0: "#17352b",
+        1: "#123d50",
+        2: "#1a303a",
         3: "#451b36",
         4: "#291d4d",
-        5: "#164858",
+        5: "#263c4b",
       }
     : {
         0: map.colors.grass,
@@ -183,18 +183,29 @@ export function renderMap(canvas, map, { theme = "configuration", occupiedBuildS
         context.strokeRect(x + 1, y + 1, tileWidth - 2, tileHeight - 2);
 
         if (tile === 0) {
-          context.fillStyle = "rgba(63, 145, 167, 0.3)";
-          context.fillRect(x + tileWidth * 0.18, y + tileHeight * 0.18, 4, 4);
-          context.fillRect(x + tileWidth * 0.78, y + tileHeight * 0.72, 3, 3);
+          context.strokeStyle = "rgba(111, 201, 140, 0.14)";
+          context.lineWidth = 2;
+          for (let stripe = 1; stripe < 4; stripe += 1) {
+            const stripeY = y + tileHeight * stripe / 4;
+            context.beginPath();
+            context.moveTo(x + tileWidth * 0.08, stripeY);
+            context.lineTo(x + tileWidth * 0.92, stripeY);
+            context.stroke();
+          }
+          context.fillStyle = "rgba(140, 225, 160, 0.55)";
+          context.fillRect(x + tileWidth * 0.2, y + tileHeight * 0.22, 5, 5);
+          context.fillRect(x + tileWidth * 0.72, y + tileHeight * 0.68, 4, 4);
+          context.fillStyle = "rgba(14, 26, 24, 0.35)";
+          context.fillRect(x + tileWidth * 0.38, y + tileHeight * 0.58, tileWidth * 0.24, tileHeight * 0.08);
         } else if (tile === 1) {
-          context.fillStyle = "rgba(32, 192, 229, 0.18)";
-          context.fillRect(x + tileWidth * 0.12, y + tileHeight * 0.12, tileWidth * 0.76, tileHeight * 0.76);
+          context.fillStyle = "rgba(32, 192, 229, 0.12)";
+          context.fillRect(x + tileWidth * 0.08, y + tileHeight * 0.08, tileWidth * 0.84, tileHeight * 0.84);
           context.strokeStyle = "#43d9f2";
           context.lineWidth = 3;
-          context.strokeRect(x + tileWidth * 0.16, y + tileHeight * 0.16, tileWidth * 0.68, tileHeight * 0.68);
+          context.strokeRect(x + tileWidth * 0.12, y + tileHeight * 0.12, tileWidth * 0.76, tileHeight * 0.76);
           context.fillStyle = "rgba(136, 244, 255, 0.8)";
-          context.fillRect(x + tileWidth * 0.28, y + tileHeight * 0.46, tileWidth * 0.12, 4);
-          context.fillRect(x + tileWidth * 0.58, y + tileHeight * 0.46, tileWidth * 0.12, 4);
+          context.fillRect(x + tileWidth * 0.22, y + tileHeight * 0.46, tileWidth * 0.16, 5);
+          context.fillRect(x + tileWidth * 0.62, y + tileHeight * 0.46, tileWidth * 0.16, 5);
         } else if (tile === 2 && !occupiedSites.has(`${rowIndex},${columnIndex}`)) {
           const centerX = x + tileWidth / 2;
           const centerY = y + tileHeight / 2;
@@ -212,7 +223,10 @@ export function renderMap(canvas, map, { theme = "configuration", occupiedBuildS
           context.lineWidth = 3;
           context.stroke();
           context.fillStyle = "#61e9f4";
-          context.fillRect(centerX - 3, centerY - 3, 6, 6);
+          context.fillRect(centerX - 4, centerY - 4, 8, 8);
+          context.fillStyle = "rgba(97, 233, 244, 0.55)";
+          context.fillRect(x + tileWidth * 0.12, y + tileHeight * 0.12, 7, 7);
+          context.fillRect(x + tileWidth * 0.82, y + tileHeight * 0.82, 7, 7);
         } else if (tile === 3 || tile === 4) {
           const centerX = x + tileWidth / 2;
           const centerY = y + tileHeight / 2;
@@ -226,11 +240,17 @@ export function renderMap(canvas, map, { theme = "configuration", occupiedBuildS
           context.fillStyle = tile === 3 ? "#ff548e" : "#c176ff";
           context.fill();
         } else if (tile === 5) {
-          context.strokeStyle = "rgba(91, 220, 244, 0.8)";
-          context.lineWidth = 4;
-          context.strokeRect(x + tileWidth * 0.1, y + tileHeight * 0.1, tileWidth * 0.8, tileHeight * 0.8);
-          context.fillStyle = "rgba(54, 185, 218, 0.24)";
-          context.fillRect(x + tileWidth * 0.18, y + tileHeight * 0.18, tileWidth * 0.64, tileHeight * 0.64);
+          context.strokeStyle = "rgba(116, 190, 214, 0.8)";
+          context.lineWidth = 5;
+          context.strokeRect(x + tileWidth * 0.08, y + tileHeight * 0.08, tileWidth * 0.84, tileHeight * 0.84);
+          context.fillStyle = "rgba(134, 181, 198, 0.22)";
+          context.fillRect(x + tileWidth * 0.14, y + tileHeight * 0.14, tileWidth * 0.72, tileHeight * 0.72);
+          context.fillStyle = "#8eb7c6";
+          const boltSize = Math.max(3, Math.min(tileWidth, tileHeight) * 0.045);
+          context.fillRect(x + tileWidth * 0.15, y + tileHeight * 0.15, boltSize, boltSize);
+          context.fillRect(x + tileWidth * 0.85 - boltSize, y + tileHeight * 0.15, boltSize, boltSize);
+          context.fillRect(x + tileWidth * 0.15, y + tileHeight * 0.85 - boltSize, boltSize, boltSize);
+          context.fillRect(x + tileWidth * 0.85 - boltSize, y + tileHeight * 0.85 - boltSize, boltSize, boltSize);
         }
       } else {
         context.strokeStyle = "rgba(0, 0, 0, 0.18)";
@@ -241,7 +261,7 @@ export function renderMap(canvas, map, { theme = "configuration", occupiedBuildS
   });
 }
 
-export async function loadAndRenderMap(canvas, url = "./sprites/Map.configuration") {
+export async function loadAndRenderMap(canvas, url = "./map.configuration") {
   const map = await loadMapConfiguration(url);
   renderMap(canvas, map);
   return map;

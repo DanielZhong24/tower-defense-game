@@ -4,7 +4,7 @@ Height=972
 tile_size=108
 
 
-//roads=1,tiles we can place stuff=2, starting point=3, ending point=4, grass=0 border=5
+//1=transit conduit, 2=deployment pad, 3=enemy gate, 4=command core, 0=hazard zone, 5=perimeter plating
 
 
 

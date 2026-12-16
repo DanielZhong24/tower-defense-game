@@ -50,16 +50,19 @@ Describe the primary player flow from opening the game to viewing a score.
 ### Map and objective
 
 - **Player protects:** A Base
-- **Map layout:** The path shapes a S shape, a X shape, and a B shape.
-Tower slots will also vary.
+- **Map layout:** The Outpost map uses a winding route; the hangar also offers a horizontally mirrored route.
+- **Tile legend:** Hazard zone (0), transit conduit (1), deployment pad (2), enemy gate (3), command core (4), perimeter plating (5). Futuristic terrain tiles use distinct panel textures and a matching tech palette.
 - **Loss condition:** If enough enemies break into your base you lose.
 - **Pause/restart behavior:** You can pause the game if you need to take a break or AFK.  You can restart the game if you already know that you're going to lose, but restarting will make you lose all your progress and rewards.
+- **Game modes:** Endless survival and a 20-wave Campaign.
+- **Tutorial:** Optional four-step field training, automatically offered to new local profiles.
 
 ### Resources and economy
 
 - **Starting resources:** 3 scrap metal, 1 energy core, and 1 engine. (these may vary)
 - **How resources are earned:** Defeating enemies
 - **Tokens:** Before waves 5, 10, 15, etc., a notification announces the trader at the base. Click the base to open the trader and exchange 1 scrap for 1 token, 1 energy core for 3 tokens, or 1 engine for 5 tokens.
+- **Permanent unlocks:** Spend saved tokens in the hangar to unlock Railgun (8 tokens) and Cryo Field (6 tokens).
 - **Tower costs:** All tower costs vary
 - **Upgrade costs:** All upgrade costs vary
 - **Sell/refund rules:** May vary
@@ -71,24 +74,27 @@ Tower slots will also vary.
 | [Gunner] | [3 scrap metal, 1 energy core, 1 engine] | [Pea shooter] | [25 pixels] | [3 dps] | [2 tps] | [selling will make it explode damaging nearby enemies] |
 | [Lance] | [5 scrap metal, 2 energy cores, 3 engine] | [Piercing beam] | [2 tiles (about 216 pixels)] | [2 DPS (0.5 damage per shot)] | [4 shots per second] | [The laser pierces enemies; beam stays visible briefly] |
 | [Devestator] | [7 scrap metal, 3 energy core, 5 engine] | [Aoe ] | [15 pixels] | [7 dps] | [6 tps] | [N/A ] |
+| [Railgun] | [6 scrap, 2 cores, 3 engines] | [Long-range single target] | [2.4 tiles] | [12 per shot] | [0.8 shots per second] | [Unlocked for 8 tokens] |
+| [Cryo Field] | [2 scrap, 1 core, 2 engines] | [Slow and damage] | [1.8 tiles] | [1 per shot] | [1 shot per second] | [Slows target by 45% for 2 seconds; unlocked for 6 tokens] |
 
 ### Enemies
 
 | Enemy | First wave | Health | Speed | Reward | Special behavior |
 | --- | ---: | ---: | ---: | ---: | --- |
-| [Normie] | [1] | [May vary] | [2 pps] | [May vary] | [N/A ] |
-| [Heavy] | [3] | [May vary] | [1 pps] | [May vary] | [Can protect weaker enemies.] |
-| [Weak Cavalry] | [5] | [6 HP] | [88 px/s] | [Same as other enemies] | [Fast-moving but fragile; 1-tile sprite; every fifth spawn from wave 5 except Strong Cavalry spawns.] |
+| [Normie] | [1] | [10 HP] | [72 px/s] | [Same as other enemies] | [Health and speed scale every 5 waves.] |
+| [Heavy] | [3] | [24 HP] | [42 px/s] | [Same as other enemies] | [Can protect weaker enemies.] |
+| [Weak Cavalry] | [1] | [6 HP] | [88 px/s] | [Same as other enemies] | [Fast-moving but fragile; 1-tile sprite; every fifth spawn except Strong Cavalry spawns.] |
 | [Strong Cavalry] | [10] | [30 HP] | [70 px/s] | [Same as other enemies] | [Tougher cavalry; 1-tile sprite; replaces every tenth spawn from wave 10.] |
 
 ### Infinite-wave difficulty
 
 Explain how waves are generated and how difficulty scales indefinitely.
 
-- **Enemies per wave:** Start at 3, add 2 each time unless it's a boss fight (Max: 500)
+- **Enemies per wave:** Start at 5, add 2 each wave (Max: 500); one spawn every 0.5 seconds. Weak Cavalry diversify the earliest waves.
 - **Health scaling:** Every 5 waves, gain 2 hp
 - **Speed scaling:** Same as hp
 - **New enemy types:** 2 new enemies every 10 waves
+- **Progression:** The local browser profile saves the commander name, highest cleared wave, tower unlocks, and token balance. No online account or cross-device sync is provided.
 - **Boss or milestone behavior:** A trader offers resource-to-token exchanges before every fifth wave (5, 10, 15, etc.). Bosses are W.I.P.
 - **Difficulty safeguards:** Difficutlty buttons
 

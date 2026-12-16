@@ -25,6 +25,80 @@
       main { width: min(100%, 1600px); margin: 0 auto; }
       h1 { margin: 0; letter-spacing: 0.04em; }
       p { color: #b7c8ce; }
+      button, input, select { font: inherit; }
+
+      .menu-screen {
+        min-height: min(82vh, 900px);
+        padding: clamp(1.25rem, 5vw, 4rem);
+        border: 1px solid #285468;
+        border-radius: 1.25rem;
+        background:
+          radial-gradient(ellipse at 80% 0%, #12647a55, transparent 42%),
+          linear-gradient(145deg, #172b35, #101a22 72%);
+        box-shadow: 0 0 2.5rem #12bce422, 0 1rem 3rem #0008;
+      }
+
+      .menu-kicker, .eyebrow {
+        color: #74e6ef;
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .menu-title { max-width: 12ch; margin-top: 0.8rem; font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 0.98; }
+      .menu-copy { max-width: 55ch; color: #b7c8ce; line-height: 1.65; }
+      .menu-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
+      .profile-card, .menu-card, .shop-card {
+        padding: 1.1rem;
+        border: 1px solid #344850;
+        border-radius: 0.8rem;
+        background: #17252ddd;
+      }
+
+      .profile-card { width: min(100%, 17rem); }
+      .profile-card label, .menu-card label { display: block; margin-bottom: 0.35rem; color: #b7c8ce; font-size: 0.8rem; font-weight: 700; }
+      .profile-card input, .menu-card select {
+        width: 100%;
+        padding: 0.65rem 0.75rem;
+        border: 1px solid #455b64;
+        border-radius: 0.5rem;
+        background: #101a22;
+        color: #e8f0f2;
+      }
+
+      .profile-stats { margin: 0.7rem 0 0; color: #9af4c5; font-size: 0.85rem; }
+      .menu-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.85fr); gap: 1rem; margin-top: 2rem; }
+      .menu-card h2, .shop-section h2 { margin: 0 0 0.8rem; }
+      .mode-map-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+      .menu-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+      .menu-actions .action-button { width: auto; margin: 0; }
+      .menu-shop { margin-top: 1rem; }
+      .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.65rem; }
+      .shop-card { display: grid; gap: 0.55rem; }
+      .shop-card h3 { margin: 0; font-size: 1rem; }
+      .shop-card p { margin: 0; font-size: 0.78rem; line-height: 1.45; }
+      .shop-card .action-button { margin: 0; padding: 0.55rem; text-align: center; }
+      .shop-card[data-owned="true"] { border-color: #3c876c; }
+      .menu-note { margin: 0.8rem 0 0; color: #8fa9b2; font-size: 0.78rem; }
+      .menu-message { min-height: 1.4em; color: #f1d29b; font-size: 0.82rem; }
+      .tutorial-dialog {
+        width: min(92vw, 34rem);
+        padding: 1.5rem;
+        border: 1px solid #3a8497;
+        border-radius: 0.9rem;
+        background: #17252d;
+        color: #e8f0f2;
+        box-shadow: 0 1rem 4rem #000b;
+      }
+
+      .tutorial-dialog::backdrop { background: #061016cc; }
+      .tutorial-dialog h2 { margin-top: 0; }
+      .tutorial-dialog p { line-height: 1.6; }
+      .tutorial-progress { color: #74e6ef; font-size: 0.8rem; font-weight: 700; }
+      .tutorial-actions { display: flex; justify-content: space-between; gap: 0.6rem; margin-top: 1.2rem; }
+      .tutorial-actions .action-button { width: auto; margin: 0; }
+      #game-screen[hidden], #main-menu[hidden] { display: none; }
 
       .topbar {
         display: grid;
@@ -169,6 +243,7 @@
         padding: 0.6rem;
       }
 
+      .tower-option[hidden] { display: none; }
       .tower-option:hover, .action-button:hover:not(:disabled) { background: #2b424b; }
       .tower-option[aria-pressed="true"] { border-color: #9af4c5; box-shadow: 0 0 0 1px #9af4c5; }
       .tower-option:focus-visible, .action-button:focus-visible { outline: 2px solid #9af4c5; outline-offset: 2px; }
@@ -185,6 +260,8 @@
       .shape.gunner { color: #41d7c3; border-radius: 50%; }
       .shape.lance { color: #f5c85a; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
       .shape.devastator { color: #f07885; border-radius: 0.15rem; }
+      .shape.railgun { color: #d89cff; width: 1.65rem; height: 0.45rem; transform: rotate(-35deg); }
+      .shape.cryo { color: #74e6ef; border: 0.25rem solid currentColor; border-radius: 50%; background: transparent; }
       .tower-name { display: block; font-weight: 700; }
       .tower-cost { display: block; margin-top: 0.15rem; color: #b7c8ce; font-size: 0.72rem; }
       .tower-details { display: block; margin-top: 0.35rem; color: #a6c1ca; font-size: 0.72rem; line-height: 1.45; }
@@ -226,12 +303,15 @@
 
       .legend li { display: inline-flex; align-items: center; gap: 0.5rem; }
       .swatch { width: 1rem; height: 1rem; border: 1px solid #ffffff50; border-radius: 0.2rem; }
-      .grass { background: #081720; }
-      .road { background: #43d9f2; }
-      .buildable { background: #102632; }
-      .start { background: #ff548e; }
-      .end { background: #c176ff; }
-      .border-tile { background: #164858; }
+      .hazard-zone { background: #17352b; }
+      .transit-conduit { background: #123d50; }
+      .deployment-pad { background: #1a303a; }
+      .enemy-gate { background: #451b36; }
+      .command-core { background: #291d4d; }
+      .perimeter-plating {
+        background-color: #263c4b;
+        background-image: linear-gradient(135deg, transparent 42%, #8eb7c655 43%, #8eb7c655 48%, transparent 49%);
+      }
 
       @media (max-width: 1000px) {
         body { padding: 1rem; }
@@ -242,16 +322,101 @@
         .topbar { grid-template-columns: minmax(0, 1fr); }
         .tower-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .tower-option { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+        .menu-top { flex-direction: column; }
+        .menu-columns { grid-template-columns: 1fr; }
+        .profile-card { width: 100%; }
       }
 
       @media (max-width: 440px) {
         .tower-list { grid-template-columns: 1fr; }
         .tower-option { grid-template-columns: 2rem minmax(0, 1fr); justify-items: start; text-align: left; }
+        .mode-map-grid { grid-template-columns: 1fr; }
       }
     </style>
   </head>
   <body>
     <main>
+      <section id="main-menu" class="menu-screen" aria-label="Outpost Zero hangar">
+        <div class="menu-top">
+          <div>
+            <p class="menu-kicker">Outpost Zero // Defense Command</p>
+            <h1 class="menu-title">Hold the line. Build the future.</h1>
+            <p class="menu-copy">Deploy a defense, adapt to incoming enemy units, and protect the command core for as long as you can.</p>
+          </div>
+          <div class="profile-card">
+            <label for="profile-name">Local commander profile</label>
+            <input id="profile-name" type="text" maxlength="24" autocomplete="nickname" value="Commander">
+            <p class="profile-stats">Best wave: <strong id="best-wave">0</strong><br>Available tokens: <strong id="profile-tokens">0</strong></p>
+          </div>
+        </div>
+
+        <div class="menu-columns">
+          <section class="menu-card" aria-label="Deployment settings">
+            <p class="eyebrow">Mission setup</p>
+            <h2>Choose your deployment</h2>
+            <div class="mode-map-grid">
+              <div>
+                <label for="game-mode">Game mode</label>
+                <select id="game-mode">
+                  <option value="endless">Endless — survive as long as possible</option>
+                  <option value="classic">Campaign — survive 20 waves</option>
+                </select>
+              </div>
+              <div>
+                <label for="map-choice">Map</label>
+                <select id="map-choice">
+                  <option value="outpost">Outpost — standard route</option>
+                  <option value="mirror">Mirror — reversed route</option>
+                </select>
+              </div>
+            </div>
+            <div class="menu-actions">
+              <button id="launch-game" class="action-button" type="button" disabled>Deploy</button>
+              <button id="open-tutorial" class="action-button secondary" type="button">How to play</button>
+            </div>
+            <p id="menu-message" class="menu-message" role="status" aria-live="polite"></p>
+            <p class="menu-note">Your commander profile, best wave, and tower unlocks are saved in this browser only. This is a local profile, not an online account.</p>
+          </section>
+
+          <section class="menu-card shop-section" aria-label="Permanent tower shop">
+            <p class="eyebrow">Armory</p>
+            <h2>Unlock new defenses</h2>
+            <p class="menu-note">Trade resources at the milestone trader to earn tokens, then unlock towers for future runs.</p>
+            <div class="shop-grid">
+              <article class="shop-card" data-shop-card="gunner">
+                <h3>Gunner</h3><p>Rapid-fire single-target defense.</p><p>Starter tower · owned</p>
+              </article>
+              <article class="shop-card" data-shop-card="lance">
+                <h3>Lance</h3><p>Piercing beam that hits enemies in a line.</p><p>Starter tower · owned</p>
+              </article>
+              <article class="shop-card" data-shop-card="devastator">
+                <h3>Devastator</h3><p>Area blasts punish clustered enemies.</p><p>Starter tower · owned</p>
+              </article>
+              <article class="shop-card" data-shop-card="railgun">
+                <h3>Railgun</h3><p>Long range, heavy single shot, slow reload.</p>
+                <button class="action-button secondary" type="button" data-unlock="railgun">Unlock · 8 tokens</button>
+              </article>
+              <article class="shop-card" data-shop-card="cryo">
+                <h3>Cryo Field</h3><p>Deals light damage and slows its target.</p>
+                <button class="action-button secondary" type="button" data-unlock="cryo">Unlock · 6 tokens</button>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <dialog id="tutorial-dialog" class="tutorial-dialog" aria-labelledby="tutorial-title">
+        <p class="eyebrow">Field training</p>
+        <h2 id="tutorial-title">How to defend the outpost</h2>
+        <p id="tutorial-progress" class="tutorial-progress"></p>
+        <p id="tutorial-copy"></p>
+        <div class="tutorial-actions">
+          <button id="tutorial-skip" class="action-button secondary" type="button">Close tutorial</button>
+          <button id="tutorial-next" class="action-button" type="button">Next</button>
+        </div>
+      </dialog>
+
+      <div id="game-screen" hidden>
       <header class="topbar">
         <div>
           <h1>Outpost Zero</h1>
@@ -262,6 +427,7 @@
             <button id="speed-button" class="action-button secondary header-control-button" type="button" aria-pressed="false" disabled>2× Speed</button>
             <button id="wave-button" class="action-button header-control-button" type="button" disabled>Start Wave</button>
             <button id="sell-button" class="action-button sell header-control-button" type="button" disabled>Sell Tower · 50% refund</button>
+            <button id="hangar-button" class="action-button secondary header-control-button" type="button">Hangar</button>
           </div>
           <div>
             <h2 class="header-resource-heading">Resources</h2>
@@ -282,12 +448,12 @@
           </div>
           <p id="trader-notification" class="trader-notification" role="status" hidden></p>
           <ul class="legend" aria-label="Map tile legend">
-            <li><span class="swatch grass" aria-hidden="true"></span>Grass</li>
-            <li><span class="swatch road" aria-hidden="true"></span>Enemy route</li>
-            <li><span class="swatch buildable" aria-hidden="true"></span>Build site</li>
-            <li><span class="swatch start" aria-hidden="true"></span>Entrance</li>
-            <li><span class="swatch end" aria-hidden="true"></span>Base</li>
-            <li><span class="swatch border-tile" aria-hidden="true"></span>Map border</li>
+              <li><span class="swatch hazard-zone" aria-hidden="true"></span>Hazard zone</li>
+              <li><span class="swatch transit-conduit" aria-hidden="true"></span>Transit conduit</li>
+              <li><span class="swatch deployment-pad" aria-hidden="true"></span>Deployment pad</li>
+              <li><span class="swatch enemy-gate" aria-hidden="true"></span>Enemy gate</li>
+              <li><span class="swatch command-core" aria-hidden="true"></span>Command core</li>
+              <li><span class="swatch perimeter-plating" aria-hidden="true"></span>Perimeter plating</li>
           </ul>
         </div>
 
@@ -305,7 +471,7 @@
             </div>
           </section>
 
-          <h2>Choose a tower</h2>
+          <h2>Build defenses</h2>
           <div class="tower-list" role="group" aria-label="Select a tower to place">
             <button class="tower-option" type="button" data-tower="gunner" aria-pressed="false">
               <span class="tower-icon"><img src="./sprites/towers/Gunner%20tower%20V1.png" alt=""></span>
@@ -331,25 +497,29 @@
                 <span class="tower-details">Area blast · range 1.2 tiles · 7 damage/shot · 6 shots/s<br>Blast radius: 0.68 tiles</span>
               </span>
             </button>
+            <button class="tower-option" type="button" data-tower="railgun" aria-pressed="false" hidden>
+              <span class="tower-icon"><span class="shape railgun" aria-hidden="true"></span></span>
+              <span>
+                <span class="tower-name">Railgun</span>
+                <span class="tower-cost">6 scrap · 2 cores · 3 engines</span>
+                <span class="tower-details">Long range · 12 damage/shot · 0.8 shots/s</span>
+              </span>
+            </button>
+            <button class="tower-option" type="button" data-tower="cryo" aria-pressed="false" hidden>
+              <span class="tower-icon"><span class="shape cryo" aria-hidden="true"></span></span>
+              <span>
+                <span class="tower-name">Cryo Field</span>
+                <span class="tower-cost">2 scrap · 1 core · 2 engines</span>
+                <span class="tower-details">Slows target for 2 seconds · 1 damage/s</span>
+              </span>
+            </button>
           </div>
-          <p id="selected-tower">No tower selected.</p>
           <p id="selected-tower">No tower selected.</p>
           <button id="restart-button" class="action-button secondary" type="button" hidden>Restart</button>
           <p id="game-status" role="status" aria-live="polite">Loading map…</p>
-          <div class="game-details" aria-label="Game rules and enemy details">
-            <h2>Threat intel</h2>
-            <p><strong>Normie</strong> · waves 1+ · 10 HP · 58 px/s. Health and speed increase every 5 waves.</p>
-            <p><strong>Heavy</strong> · waves 3+ · 24 HP · 34 px/s. Has more health, moves slower, and shields nearby Normies from 50% of incoming damage.</p>
-            <p><strong>Weak Cavalry</strong> · waves 5+ · 6 HP · 88 px/s. Fast-moving but fragile; sprite size 1 tile.</p>
-            <p><strong>Strong Cavalry</strong> · waves 10+ · 30 HP · 70 px/s. Tougher than Weak Cavalry; sprite size 1 tile.</p>
-            <p><strong>Waves:</strong> 3 enemies to start, +2 per wave (up to 500). From wave 10, every tenth spawn is Strong Cavalry; other fifth spawns from wave 5 are Weak Cavalry; every third remaining spawn from wave 3 is Heavy.</p>
-            <p><strong>Rewards:</strong> +1 scrap per kill, +1 core every 3 kills, and +1 engine every 5 kills. Enemy health and speed increase by 2 every 5 waves.</p>
-            <p><strong>Milestone trader:</strong> Click the base to open the trader before waves 5, 10, 15, etc. Trade 1 scrap for 1 token, 1 core for 3 tokens, or 1 engine for 5 tokens.</p>
-            <p><strong>Objective:</strong> Keep the base alive. 10 enemies reaching it ends the game. Starting resources: 3 scrap, 1 core, 1 engine.</p>
-            <p class="help">Choose a tower, then click a pale-green build site. Click a placed tower to select it for sale. Sales refund half the cost (rounded up); selling a Gunner damages nearby enemies.</p>
-          </div>
         </aside>
       </section>
+      </div>
     </main>
 
     <script type="module">
@@ -359,6 +529,17 @@
         gunner: { name: "Gunner", cost: [3, 1, 1], color: "#41d7c3", range: 1.35, damage: 3, rate: 2, image: "./sprites/towers/Gunner%20tower%20V1.png" },
         lance: { name: "Lance", cost: [5, 2, 3], color: "#f5c85a", range: 2, damage: 0.5, rate: 4, image: "./sprites/towers/Beam%20tower%20V1.png" },
         devastator: { name: "Devastator", cost: [7, 3, 5], color: "#f07885", range: 1.2, damage: 7, rate: 6, image: "./sprites/towers/Aoe%20tower%20V1.png" },
+        railgun: { name: "Railgun", cost: [6, 2, 3], unlockCost: 8, color: "#d89cff", range: 2.4, damage: 12, rate: 0.8, shape: "triangle" },
+        cryo: { name: "Cryo Field", cost: [2, 1, 2], unlockCost: 6, color: "#74e6ef", range: 1.8, damage: 1, rate: 1, shape: "circle" },
+      };
+      const PROFILE_KEY = "outpost-zero-profile-v1";
+      const STARTER_TOWERS = ["gunner", "lance", "devastator"];
+      const DEFAULT_PROFILE = {
+        commanderName: "Commander",
+        bestWave: 0,
+        tokens: 0,
+        unlockedTowers: [...STARTER_TOWERS],
+        tutorialComplete: false,
       };
       const resources = [3, 1, 1];
       const TRADER_RATES = [1, 3, 5];
@@ -372,12 +553,29 @@
       const enemies = [];
       const effects = [];
       const canvas = document.querySelector("#game-map");
+      const mainMenu = document.querySelector("#main-menu");
+      const gameScreen = document.querySelector("#game-screen");
+      const launchButton = document.querySelector("#launch-game");
+      const profileNameInput = document.querySelector("#profile-name");
+      const bestWaveLabel = document.querySelector("#best-wave");
+      const profileTokenLabel = document.querySelector("#profile-tokens");
+      const menuMessage = document.querySelector("#menu-message");
+      const gameModeSelect = document.querySelector("#game-mode");
+      const mapChoiceSelect = document.querySelector("#map-choice");
+      const unlockButtons = [...document.querySelectorAll("[data-unlock]")];
+      const shopCards = [...document.querySelectorAll("[data-shop-card]")];
+      const tutorialDialog = document.querySelector("#tutorial-dialog");
+      const tutorialProgress = document.querySelector("#tutorial-progress");
+      const tutorialCopy = document.querySelector("#tutorial-copy");
+      const tutorialNextButton = document.querySelector("#tutorial-next");
+      const tutorialSkipButton = document.querySelector("#tutorial-skip");
       const status = document.querySelector("#game-status");
       const waveButton = document.querySelector("#wave-button");
       const speedButton = document.querySelector("#speed-button");
       const sellButton = document.querySelector("#sell-button");
       const selectedTowerLabel = document.querySelector("#selected-tower");
       const restartButton = document.querySelector("#restart-button");
+      const hangarButton = document.querySelector("#hangar-button");
       const towerButtons = [...document.querySelectorAll("[data-tower]")];
       const traderPanel = document.querySelector("#trader-panel");
       const traderWaveLabel = document.querySelector("#trader-wave");
@@ -391,9 +589,11 @@
       ];
 
       let map;
+      let standardMap;
       let background;
       let traderOpen = false;
-      let tokens = 0;
+      let profile = { ...DEFAULT_PROFILE, unlockedTowers: [...STARTER_TOWERS] };
+      let mode = "endless";
       let enemySprites = {};
       let selectedTower = null;
       let selectedPlacedTower = null;
@@ -408,8 +608,96 @@
       let lives = 10;
       let defeated = 0;
       let lastFrame = 0;
+      let animationFrameId = null;
+      let tutorialStep = 0;
+      const tutorialSteps = [
+        "Pick a defense from the armory, then click a Deployment Pad (dark teal with a hex marker) to place it. Towers cost scrap, cores, and engines.",
+        "Press Start Wave. Five enemies arrive in the first wave, with a mix of slow, sturdy units and fast, fragile cavalry. Enemies enter through the magenta Enemy Gate and follow the Transit Conduit; stop 10 leaks to protect your Command Core.",
+        "Before every fifth wave, click the Command Core to open the trader. Exchange resources for tokens, then unlock permanent towers in the hangar shop.",
+        "Try the Campaign for a 20-wave objective or Endless to see how long your defense can last. Choose the mirrored map for a different route.",
+      ];
 
       const setStatus = (message) => { status.textContent = message; };
+      function loadProfile() {
+        const defaultProfile = { ...DEFAULT_PROFILE, unlockedTowers: [...STARTER_TOWERS] };
+        let serialized;
+        try {
+          serialized = localStorage.getItem(PROFILE_KEY);
+        } catch (error) {
+          profilePersistenceAvailable = false;
+          menuMessage.textContent = "Local saves are unavailable in this browser session.";
+          console.error("Could not read the local commander profile.", error);
+          return defaultProfile;
+        }
+        if (!serialized) return defaultProfile;
+
+        let saved;
+        try {
+          saved = JSON.parse(serialized);
+        } catch (error) {
+          profilePersistenceAvailable = false;
+          menuMessage.textContent = "The saved profile could not be read. Progress will not be overwritten.";
+          console.error("The local commander profile contains invalid JSON.", error);
+          return defaultProfile;
+        }
+        if (!saved || typeof saved !== "object" || Array.isArray(saved)) {
+          profilePersistenceAvailable = false;
+          menuMessage.textContent = "The saved profile is invalid. Progress will not be overwritten.";
+          console.error("The local commander profile has an invalid shape.");
+          return defaultProfile;
+        }
+
+        const unlockedTowers = Array.isArray(saved.unlockedTowers)
+          ? [...new Set([
+              ...STARTER_TOWERS,
+              ...saved.unlockedTowers.filter(
+                (key) => typeof key === "string" && Object.prototype.hasOwnProperty.call(TOWERS, key),
+              ),
+            ])]
+          : [...STARTER_TOWERS];
+        return {
+          commanderName: typeof saved.commanderName === "string" && saved.commanderName.trim()
+            ? saved.commanderName.slice(0, 24)
+            : DEFAULT_PROFILE.commanderName,
+          bestWave: Number.isInteger(saved.bestWave) && saved.bestWave >= 0 ? saved.bestWave : 0,
+          tokens: Number.isInteger(saved.tokens) && saved.tokens >= 0 ? saved.tokens : 0,
+          unlockedTowers,
+          tutorialComplete: saved.tutorialComplete === true,
+        };
+      }
+
+      let profilePersistenceAvailable = true;
+      function saveProfile() {
+        if (!profilePersistenceAvailable) return;
+        try {
+          localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+        } catch (error) {
+          profilePersistenceAvailable = false;
+          menuMessage.textContent = "Could not save progress in this browser. Check storage permissions.";
+          console.error("Could not save the local commander profile.", error);
+        }
+      }
+
+      function updateProfileDisplay() {
+        bestWaveLabel.textContent = profile.bestWave;
+        profileTokenLabel.textContent = profile.tokens;
+        profileNameInput.value = profile.commanderName;
+        unlockButtons.forEach((button) => {
+          const towerKey = button.dataset.unlock;
+          const owned = profile.unlockedTowers.includes(towerKey);
+          const price = TOWERS[towerKey].unlockCost;
+          const card = shopCards.find((entry) => entry.dataset.shopCard === towerKey);
+          card.dataset.owned = String(owned);
+          button.disabled = owned || profile.tokens < price;
+          button.textContent = owned ? "Owned" : `Unlock · ${price} tokens`;
+        });
+        towerButtons.forEach((button) => {
+          const owned = profile.unlockedTowers.includes(button.dataset.tower);
+          button.hidden = !owned;
+          button.disabled = !owned;
+        });
+      }
+
       const isTraderAvailable = () => !active && !gameOver && wave > 0 && wave % 5 === 4;
       const tileWidth = () => map.width / map.rows[0].length;
       const tileHeight = () => map.height / map.rows.length;
@@ -489,7 +777,8 @@
 
       function updateResources() {
         resources.forEach((amount, index) => { resourceLabels[index].textContent = amount; });
-        tokenLabel.textContent = tokens;
+        tokenLabel.textContent = profile.tokens;
+        updateProfileDisplay();
         updateTrader();
       }
 
@@ -517,6 +806,79 @@
           theme: "futuristic",
           occupiedBuildSites: towers,
         });
+      }
+
+      function getSelectedMap() {
+        if (mapChoiceSelect.value === "outpost") return standardMap;
+        const rows = standardMap.rows.map((row) => [...row].reverse());
+        const locateTile = (tile) => {
+          for (let row = 0; row < rows.length; row += 1) {
+            const column = rows[row].indexOf(tile);
+            if (column !== -1) return { row, column };
+          }
+          throw new Error(`Selected map is missing tile ${tile}.`);
+        };
+        return { ...standardMap, rows, start: locateTile(3), end: locateTile(4) };
+      }
+
+      function startGame() {
+        if (!standardMap) return;
+        mode = gameModeSelect.value;
+        map = getSelectedMap();
+        route = findRoute();
+        towers.length = 0;
+        enemies.length = 0;
+        effects.length = 0;
+        resources[0] = 3;
+        resources[1] = 1;
+        resources[2] = 1;
+        selectedTower = null;
+        selectedPlacedTower = null;
+        towerButtons.forEach((button) => button.setAttribute("aria-pressed", "false"));
+        wave = 0;
+        waveRemaining = 0;
+        spawnedThisWave = 0;
+        spawnTimer = 0;
+        gameSpeed = 1;
+        active = false;
+        gameOver = false;
+        lives = 10;
+        defeated = 0;
+        traderOpen = false;
+        waveButton.disabled = false;
+        waveButton.textContent = "Start Wave";
+        speedButton.disabled = false;
+        speedButton.textContent = "2× Speed";
+        speedButton.setAttribute("aria-pressed", "false");
+        restartButton.hidden = true;
+        selectedTowerLabel.textContent = "No tower selected.";
+        mainMenu.hidden = true;
+        gameScreen.hidden = false;
+        updateMapBackground();
+        updateTowerSelection();
+        updateResources();
+        setStatus(`${profile.commanderName}, place a tower and start wave 1. Base integrity: ${lives}/10.`);
+        lastFrame = performance.now();
+        if (animationFrameId === null) animationFrameId = requestAnimationFrame(frame);
+        if (!profile.tutorialComplete) openTutorial();
+      }
+
+      function openTutorial() {
+        tutorialStep = 0;
+        showTutorialStep();
+        if (!tutorialDialog.open) tutorialDialog.showModal();
+      }
+
+      function showTutorialStep() {
+        tutorialProgress.textContent = `Training ${tutorialStep + 1} of ${tutorialSteps.length}`;
+        tutorialCopy.textContent = tutorialSteps[tutorialStep];
+        tutorialNextButton.textContent = tutorialStep === tutorialSteps.length - 1 ? "Finish" : "Next";
+      }
+
+      function closeTutorial() {
+        profile.tutorialComplete = true;
+        saveProfile();
+        if (tutorialDialog.open) tutorialDialog.close();
       }
 
       function findRoute() {
@@ -688,7 +1050,7 @@
       function spawnEnemy() {
         const first = tileCenter(route[0]);
         const isStrongCavalrySpawn = wave >= 10 && spawnedThisWave % 10 === 9;
-        const isCavalrySpawn = wave >= 5 && spawnedThisWave % 5 === 4;
+        const isCavalrySpawn = wave >= 1 && spawnedThisWave % 5 === 4;
         const type = isStrongCavalrySpawn
           ? "strong-cavalry"
           : isCavalrySpawn
@@ -708,10 +1070,11 @@
           hp: maxHp,
           maxHp,
           speed: type === "heavy"
-            ? 34 + difficultyStep * 2
+            ? 42 + difficultyStep * 2
             : type === "strong-cavalry"
               ? 70 + difficultyStep * 2
-              : type === "cavalry" ? 88 + difficultyStep * 2 : 58 + difficultyStep * 2,
+              : type === "cavalry" ? 88 + difficultyStep * 2 : 72 + difficultyStep * 2,
+          slowRemaining: 0,
           sprite: enemySprites[type],
         });
         spawnedThisWave += 1;
@@ -734,16 +1097,17 @@
           if (waveRemaining > 0 && spawnTimer <= 0) {
             spawnEnemy();
             waveRemaining -= 1;
-            spawnTimer = 0.9;
+            spawnTimer = 0.5;
           }
 
           for (let index = enemies.length - 1; index >= 0; index -= 1) {
             const enemy = enemies[index];
+            enemy.slowRemaining = Math.max(0, enemy.slowRemaining - delta);
             const target = tileCenter(route[enemy.pathIndex]);
             const dx = target.x - enemy.x;
             const dy = target.y - enemy.y;
             const distance = Math.hypot(dx, dy);
-            const step = enemy.speed * delta;
+            const step = enemy.speed * delta * (enemy.slowRemaining > 0 ? 0.55 : 1);
             if (distance <= step) {
               enemy.x = target.x;
               enemy.y = target.y;
@@ -798,6 +1162,10 @@
               });
               pierced.forEach((enemy) => hitEnemy(enemy, tower.definition.damage));
               effects.push({ type: "lance-beam", from: { x: tower.x, y: tower.y }, to: { x: target.x, y: target.y }, color: tower.definition.color, remaining: 0.3, duration: 0.3 });
+            } else if (tower.key === "cryo") {
+              hitEnemy(target, tower.definition.damage);
+              target.slowRemaining = 2;
+              effects.push({ type: "beam", from: { x: tower.x, y: tower.y }, to: { x: target.x, y: target.y }, color: tower.definition.color, remaining: 0.24, duration: 0.24 });
             } else {
               hitEnemy(target, tower.definition.damage);
               effects.push({ type: "beam", from: { x: tower.x, y: tower.y }, to: { x: target.x, y: target.y }, color: tower.definition.color, remaining: 0.1, duration: 0.1 });
@@ -806,10 +1174,22 @@
 
           if (active && waveRemaining === 0 && enemies.length === 0) {
             active = false;
-            waveButton.disabled = false;
-            updateTrader();
-            waveButton.textContent = isTraderAvailable() ? `Start Wave ${wave + 1}` : "Start Next Wave";
-            setStatus(`Wave ${wave} cleared! ${defeated} enemies defeated. Base integrity: ${lives}/10.${isTraderAvailable() ? ` The trader is ready before wave ${wave + 1}.` : ""}`);
+            profile.bestWave = Math.max(profile.bestWave, wave);
+            saveProfile();
+            updateProfileDisplay();
+            if (mode === "classic" && wave >= 20) {
+              gameOver = true;
+              waveButton.disabled = true;
+              speedButton.disabled = true;
+              restartButton.hidden = false;
+              restartButton.textContent = "Play Again";
+              setStatus(`Campaign cleared! ${profile.commanderName} survived all 20 waves.`);
+            } else {
+              waveButton.disabled = false;
+              updateTrader();
+              waveButton.textContent = isTraderAvailable() ? `Start Wave ${wave + 1}` : "Start Next Wave";
+              setStatus(`Wave ${wave} cleared! ${defeated} enemies defeated. Base integrity: ${lives}/10.${isTraderAvailable() ? ` The trader is ready before wave ${wave + 1}.` : ""}`);
+            }
           }
         }
 
@@ -824,8 +1204,56 @@
         lastFrame = time;
         update(delta * gameSpeed);
         draw();
-        requestAnimationFrame(frame);
+        if (gameScreen.hidden) {
+          animationFrameId = null;
+        } else {
+          animationFrameId = requestAnimationFrame(frame);
+        }
       }
+
+      launchButton.addEventListener("click", startGame);
+      document.querySelector("#open-tutorial").addEventListener("click", openTutorial);
+      tutorialNextButton.addEventListener("click", () => {
+        if (tutorialStep === tutorialSteps.length - 1) {
+          closeTutorial();
+          return;
+        }
+        tutorialStep += 1;
+        showTutorialStep();
+      });
+      tutorialSkipButton.addEventListener("click", closeTutorial);
+      tutorialDialog.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        closeTutorial();
+      });
+      profileNameInput.addEventListener("change", () => {
+        profile.commanderName = profileNameInput.value.trim().slice(0, 24) || DEFAULT_PROFILE.commanderName;
+        saveProfile();
+        updateProfileDisplay();
+      });
+      unlockButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const towerKey = button.dataset.unlock;
+          const tower = TOWERS[towerKey];
+          if (!tower || profile.unlockedTowers.includes(towerKey)) return;
+          if (profile.tokens < tower.unlockCost) {
+            menuMessage.textContent = `You need ${tower.unlockCost} tokens to unlock the ${tower.name}.`;
+            return;
+          }
+          profile.tokens -= tower.unlockCost;
+          profile.unlockedTowers.push(towerKey);
+          saveProfile();
+          updateProfileDisplay();
+          menuMessage.textContent = `${tower.name} unlocked for future deployments.`;
+        });
+      });
+      hangarButton.addEventListener("click", () => {
+        active = false;
+        gameScreen.hidden = true;
+        mainMenu.hidden = false;
+        updateProfileDisplay();
+      });
+      restartButton.addEventListener("click", startGame);
 
       towerButtons.forEach((button) => {
         button.addEventListener("click", () => {
@@ -956,7 +1384,8 @@
           }
 
           resources[resourceIndex] -= 1;
-          tokens += TRADER_RATES[resourceIndex];
+          profile.tokens += TRADER_RATES[resourceIndex];
+          saveProfile();
           updateResources();
           const resourceNames = ["scrap", "core", "engine"];
           const earned = TRADER_RATES[resourceIndex];
@@ -967,7 +1396,7 @@
       waveButton.addEventListener("click", () => {
         if (active || gameOver) return;
         wave += 1;
-        waveRemaining = Math.min(3 + (wave - 1) * 2, 500);
+        waveRemaining = Math.min(5 + (wave - 1) * 2, 500);
         spawnedThisWave = 0;
         spawnTimer = 0;
         active = true;
@@ -985,9 +1414,9 @@
         setStatus(gameSpeed === 2 ? "2× speed enabled." : "Normal speed enabled.");
       });
 
-      restartButton.addEventListener("click", () => window.location.reload());
-
       try {
+        profile = loadProfile();
+        updateProfileDisplay();
         await Promise.all(
           Object.values(TOWERS)
             .filter((definition) => definition.image)
@@ -998,19 +1427,19 @@
             Object.entries(ENEMY_SPRITES).map(async ([type, source]) => [type, await loadImage(source)]),
           ),
         );
-        map = await loadMapConfiguration("./Map.configuration");
+        standardMap = await loadMapConfiguration("./map.configuration");
+        map = standardMap;
         route = findRoute();
         background = document.createElement("canvas");
         updateMapBackground();
         canvas.width = map.width;
         canvas.height = map.height;
-        speedButton.disabled = false;
-        waveButton.disabled = false;
+        launchButton.disabled = false;
         updateResources();
-        setStatus(`Map ready · Place a Gunner, then start wave 1. Base integrity: ${lives}/10.`);
-        lastFrame = performance.now();
-        requestAnimationFrame(frame);
+        setStatus("Select a deployment from the hangar to begin.");
       } catch (error) {
+        launchButton.disabled = true;
+        menuMessage.textContent = `Could not prepare the outpost: ${error.message}`;
         status.dataset.error = "true";
         setStatus(`Could not start the game: ${error.message}`);
         console.error(error);
